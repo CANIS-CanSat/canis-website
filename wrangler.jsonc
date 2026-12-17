@@ -6,5 +6,11 @@
   "workers_dev": false,
   "routes": [
     { "pattern": "canis.miszori.dev", "custom_domain": true }
-  ]
+  ],
+  // Build the site before every `wrangler deploy` (Workers Builds runs only the deploy command).
+  "build": { "command": "pnpm build" },
+  // Static site only: serve the SvelteKit adapter-static output, no Worker script.
+  "assets": {
+    "directory": "./build"
+  }
 }

@@ -1,8 +1,6 @@
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
-import { Icon } from 'svelte-icons-pack';
 import { FiYoutube, FiGithub, FiInstagram } from 'svelte-icons-pack/fi';
-import { onMount } from 'svelte';
 
 export function cn(...inputs) {
   return twMerge(clsx(inputs));
@@ -12,27 +10,11 @@ export function preventScroll(e) {
   e.preventDefault();
 }
 
-export async function loadImages(images, dir) {
-  try {
-    const response = await fetch(`/api/images?dir=${dir}`);
-    const data = await response.json();
-
-    if (Array.isArray(data)) {
-      images.splice(
-        0,
-        images.length,
-        ...data.map((image) => `/${dir}/${image}`)
-      );
-    } else if (data.error) {
-      console.error('API error:', data.error);
-      images.length = 0;
-    } else {
-      console.error('Unexpected response format:', data);
-      images.length = 0;
-    }
-  } catch (error) {
-    console.error('error:', error);
-  }
+// Fills `images` in place with the URLs of the images in `dir`
+// (e.g. 'assets/images/GalleryPictures'), listed at build time in vite.config.js.
+export function loadImages(images, dir) {
+  const files = __IMAGE_LISTS__[dir] ?? [];
+  images.splice(0, images.length, ...files.map((file) => `/${dir}/${file}`));
 }
 
 export function setCookie(name, value, days) {
@@ -61,5 +43,4 @@ export let isTouchscreen = false;
 
 export function setup() {
   isTouchscreen = window.matchMedia('(pointer: coarse)').matches;
-  console.log(isTouchscreen);
-};
+}

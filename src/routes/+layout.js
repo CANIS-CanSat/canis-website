@@ -1,11 +1,9 @@
 import { loadTranslations } from '$lib/translations';
 
-export const load = async ({ url, locals }) => {
-  const { pathname } = url;
+// Every page is rendered to static HTML at build time.
+export const prerender = true;
 
-  const initLocale = 'en';
-
-  await loadTranslations(initLocale, pathname);
-
+export const load = async ({ url }) => {
+  await loadTranslations('en', url.pathname);
   return {};
 };

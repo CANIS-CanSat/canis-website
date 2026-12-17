@@ -18,15 +18,6 @@
     const module = await import('atropos/element');
     AtroposComponent = module.default;
     customElements.define('atropos-component', AtroposComponent);
-
-    const ip = await fetch('https://api64.ipify.org?format=json');
-    const ipData = await ip.json();
-
-    await fetch('/api/visitor-count', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ip: ipData.ip }),
-    });
   });
 </script>
 
