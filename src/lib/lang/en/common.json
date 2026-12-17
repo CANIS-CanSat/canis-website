@@ -1,0 +1,58 @@
+{
+  "lang": "en",
+
+  "menuComp": "Competition",
+  "menuTeam": "Team",
+  "menuMission": "Mission",
+  "menuSat": "Sattelite",
+  "menuLinks": "Links",
+
+  "notification": "Send your drawing to space!",
+
+  "mainSubtitle": "CanSat Hungary 2025 & CanSat Hungary 2026 Finalist Team",
+
+  "competitionTitle": "About the competition",
+  "competitionWarning": "Careful! This part scrolls horizontally",
+  "competitionTitle1": "What is a CanSat?",
+  "competitionDesc1": "A CanSat is a compact satellite simulation designed to collect and transmit data while descending through the troposphere. It typically consists of sensors and a communication system that is integrated, along with the other components, within a container the size of a soda can.",
+  "competitionTitle2": "What is the CanSat competition?",
+  "competitionDesc2": "In the CanSat competition, high school students form teams of up to six members. Each team is tasked with designing and building their own CanSat, accompanied by formal documentation that mirrors the requirements of a real space mission.",
+  "competitionTitle3": "What is the CANIS team?",
+  "competitionDesc3": "The CANIS team is a CanSat Hungary 2026 competitor team. Our team's name originates from a Latin word (that means „dog” in English), so its pronunciation is /ˈka.nis/.",
+
+  "missionTitle": "About the missions",
+  "missionCard1": "Primary Mission",
+  "missionCard1Desc": "Each CanSat is tasked with measuring pressure and temperature. At least once a second, the CanSat should transmit the data to the ground station.",
+  "missionCard2": "Secondary Mission",
+  "missionCard2Desc": "Our secendary mission for the 2026 competition is to demonstrate a controlled landing and to build a CanSat drone, that we call DroneSat.",
+
+  "satTitle": "About our CanSats",
+
+  "teamTitle": "About our team",
+  "teamDesc": "We are students from the Szegedi Radnóti Miklós Kísérleti Gimnázium.",
+
+  "teamMember1": "Gergő Miszori",
+  "teamMember1Desc": "Team Leader & Software",
+  "teamMember2": "Dániel Bővíz",
+  "teamMember2Desc": "3D Design & Hardware",
+  "teamMember3": "Márton Miszori",
+  "teamMember3Desc": "Design supervisor",
+  "teamMember4": "Boldizsár Deák",
+  "teamMember4Desc": "Assembly coordinator",
+  "teamMember5": "Patrik Bedő",
+  "teamMember5Desc": "Physics Specialist",
+  "teamMember6": "Dávid Tulkán",
+  "teamMember6Desc": "Media & Outreach",
+  "teamMember7": "Gergő Gosztolya",
+  "teamMember7Desc": "Ground station & Website",
+
+  "galleryTitle": "Gallery",
+  "reloadImages": "Load new images",
+
+  "sponsorsTitle": "Sponsors",
+
+  "nexum": "Mission Sponsor",
+  "rmg": "Our alma mater",
+  "uszeged": "Technological Sponsor",
+  "follow": "More information and content"
+}

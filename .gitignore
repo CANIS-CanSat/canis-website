@@ -3,3 +3,28 @@ node_modules/
 .dev.vars
 .env
 .DS_Store
+
+# Output
+.output
+.vercel
+/.svelte-kit
+/build
+
+# OS
+Thumbs.db
+
+# Env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+build
+package-lock.json
+
+bun.lockb
+
+visitorCount.db

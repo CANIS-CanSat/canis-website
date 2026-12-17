@@ -1,0 +1,58 @@
+{
+  "lang": "hu",
+
+  "menuComp": "Versenyről",
+  "menuTeam": "Csapat",
+  "menuMission": "Küldetés",
+  "menuSat": "Műhold",
+  "menuLinks": "Linkek",
+
+  "notification": "Juttasd a rajzodat az űrbe!",
+
+  "mainSubtitle": "CanSat Hungary 2025 & CanSat Hungary 2026 döntős csapat",
+
+  "competitionTitle": "A versenyről",
+  "competitionWarning": "Vigyázat! Ez a rész vízszintesen görgethető",
+  "competitionTitle1": "Mi az a CanSat?",
+  "competitionDesc1": "A CanSat egy kompakt műhold-szimuláció, mely adatokat gyűjt és továbbít a troposzférában való ereszkedése során. Általában szenzorokból és egy kommunikációs rendszerből áll, melyek más alkatrészekkel együtt egy üdítősdoboz méretű tartályba vannak integrálva.",
+  "competitionTitle2": "Mi az a CanSat verseny?",
+  "competitionDesc2": "A CanSat versenyen középiskolás diákok legfeljebb hatfős csapatokat alkotnak. Minden csapat feladata saját CanSat tervezése és megépítése, kiegészítve egy hivatalos dokumentációval, amely egy valódi űrmisszió követelményeit tükrözi.",
+  "competitionTitle3": "Mi az a CANIS csapat?",
+  "competitionDesc3": "A CANIS csapat a CanSat Hungary 2026 egyik versenyző csapata. Csapatunk neve egy latin szóból ered (amely magyarul „kutyát” jelent), kiejtése pedig: /ˈka.nis/.",
+
+  "missionTitle": "A küldetések",
+  "missionCard1": "Elsődleges küldetés",
+  "missionCard1Desc": "Minden CanSat feladata a légnyomás és a hőmérséklet mérése. A CanSat-nek legalább másodpercenként egyszer adatokat kell továbbítania a földi állomásra.",
+  "missionCard2": "Másodlagos küldetés",
+  "missionCard2Desc": "A 2026-os versenyre tervezett másodlagos küldetésünk egy irányított landolás bemutatása; egy CanSat drón építése, melyet DroneSat-nek hívunk.",
+
+  "satTitle": "A CanSatjeink",
+
+  "teamTitle": "A csapatunk",
+  "teamDesc": "A Szegedi Radnóti Miklós Kísérleti Gimnázium tanulói vagyunk.",
+
+  "teamMember1": "Miszori Gergő",
+  "teamMember1Desc": "Csapatvezető & Szoftver",
+  "teamMember2": "Bővíz Dániel",
+  "teamMember2Desc": "3D tervezés & Hardver",
+  "teamMember3": "Miszori Márton",
+  "teamMember3Desc": "Tervezési felügyelő",
+  "teamMember4": "Deák Boldizsár",
+  "teamMember4Desc": "Összeszerelési koordinátor",
+  "teamMember5": "Bedő Patrik",
+  "teamMember5Desc": "Fizika specialista",
+  "teamMember6": "Tulkán Dávid",
+  "teamMember6Desc": "Média & Kapcsolatok",
+  "teamMember7": "Gergő Gosztolya",
+  "teamMember7Desc": "Ground station & Website",
+
+  "galleryTitle": "Galéria",
+  "reloadImages": "Új képek betöltése",
+
+  "sponsorsTitle": "Szponzorok",
+
+  "nexum": "Küldetés szponzor",
+  "rmg": "Az alma materünk",
+  "uszeged": "Technológiai támogató",
+  "follow": "További információk és tartalmak"
+}

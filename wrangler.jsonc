@@ -2,11 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "canis-website",
   "account_id": "7d66425ff0cd8eef8cf175e1ad67361c",
-  "compatibility_date": "2026-11-01",
-  "assets": {
-    "directory": "./public",
-    "not_found_handling": "404-page"
-  },
+  "compatibility_date": "2026-12-17",
   "workers_dev": false,
   "routes": [
     { "pattern": "canis.miszori.dev", "custom_domain": true }

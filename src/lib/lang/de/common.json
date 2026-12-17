@@ -1,0 +1,58 @@
+{
+  "lang": "de",
+
+  "menuComp": "Wettbewerb",
+  "menuTeam": "Team",
+  "menuMission": "Mission",
+  "menuSat": "Satellit",
+  "menuLinks": "Links",
+
+  "notification": "Schicke deine Zeichnung ins Weltall!",
+
+  "mainSubtitle": "CanSat Hungary 2025 & CanSat Hungary 2026 Finalistenmannschaft",
+
+  "competitionTitle": "Über den Wettbewerb",
+  "competitionWarning": "Vorsicht! Dieser Teil scrollt horizontal",
+  "competitionTitle1": "Was ist ein CanSat?",
+  "competitionDesc1": "Ein CanSat ist eine kompakte Satellitensimulation, die entwickelt wurde, um Daten zu sammeln und zu übertragen, während sie durch die Troposphäre absteigt. Er besteht in der Regel aus Sensoren und einem Kommunikationssystem, das zusammen mit anderen Komponenten in einem Behälter von der Größe einer Getränkedose untergebracht ist.",
+  "competitionTitle2": "Was ist der CanSat-Wettbewerb?",
+  "competitionDesc2": "Im CanSat-Wettbewerb bilden Oberstufenschüler Teams von bis zu sechs Mitgliedern. Jedes Team hat die Aufgabe, einen eigenen CanSat zu entwerfen und zu bauen, begleitet von einer formalen Dokumentation, die die Anforderungen einer echten Weltraummission widerspiegelt.",
+  "competitionTitle3": "Was ist das CANIS-Team?",
+  "competitionDesc3": "Das CANIS-Team ist ein Teilnehmerteam des CanSat Hungary 2026 Wettbewerbs. Der Name unseres Teams stammt von einem lateinischen Wort (das auf Deutsch „Hund“ bedeutet), daher ist die Aussprache /ˈka.nis/.",
+
+  "missionTitle": "Über die Missionen",
+  "missionCard1": "Primärmission",
+  "missionCard1Desc": "Jeder CanSat hat die Aufgabe, Druck und Temperatur zu messen. Mindestens einmal pro Sekunde soll der CanSat die Daten an die Bodenstation übermitteln.",
+  "missionCard2": "Sekundärmission",
+  "missionCard2Desc": "Unsere Sekundärmission für den Wettbewerb 2026 ist die Demonstration einer kontrollierten Landung und der Bau einer CanSat-Drohne, die wir DroneSat nennen.",
+
+  "satTitle": "Über unsere CanSats",
+
+  "teamTitle": "Über unser Team",
+  "teamDesc": "Wir sind Schüler des Szegedi Radnóti Miklós Kísérleti Gimnázium.",
+
+  "teamMember1": "Gergő Miszori",
+  "teamMember1Desc": "Teamleiter & Software",
+  "teamMember2": "Dániel Bővíz",
+  "teamMember2Desc": "3D-Design & Hardware",
+  "teamMember3": "Márton Miszori",
+  "teamMember3Desc": "Design-Supervisor",
+  "teamMember4": "Boldizsár Deák",
+  "teamMember4Desc": "Bau-Koordinator",
+  "teamMember5": "Patrik Bedő",
+  "teamMember5Desc": "Physik-Spezialist",
+  "teamMember6": "Dávid Tulkán",
+  "teamMember6Desc": "Medien & Öffentlichkeitsarbeit",
+  "teamMember7": "Gergő Gosztolya",
+  "teamMember7Desc": "Ground station & Website",
+
+  "galleryTitle": "Galerie",
+  "reloadImages": "Neue Bilder laden",
+
+  "sponsorsTitle": "Sponsoren",
+
+  "nexum": "Missionssponsor",
+  "rmg": "Unsere Alma Mater",
+  "uszeged": "Technologischer Sponsor",
+  "follow": "Weitere Informationen und Inhalte"
+}
