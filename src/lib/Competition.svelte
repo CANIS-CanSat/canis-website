@@ -1,6 +1,5 @@
 <script>
   import { t } from '$lib/translations';
-  import { loadImages } from '$lib/utils';
   import { reveal } from '$lib/reveal';
   import SectionHeading from '$lib/SectionHeading.svelte';
   import CompetitionSlide from '$lib/CompetitionSlide.svelte';
@@ -11,8 +10,8 @@
   ).length;
   const items = Array.from({ length: count }, (_, i) => i + 1);
 
-  const images = [];
-  loadImages(images, 'assets/images/CompetitionPictures');
+  // one drawing per card, in the order of the texts
+  const icons = ['cansat', 'rocket', 'logo'];
 </script>
 
 <div class="shell section-pad">
@@ -22,7 +21,7 @@
     {#each items as number, i}
       <li use:reveal={{ delay: i * 140 }}>
         <CompetitionSlide
-          src={images[number - 1]}
+          icon={icons[i]}
           title={$t('common.competitionTitle' + number)}
           desc={$t('common.competitionDesc' + number)}
         />
