@@ -1,43 +1,47 @@
 <script>
-  import { Motion } from 'svelte-motion';
-  import { t, locale } from '$lib/translations';
+  import { t } from '$lib/translations';
   import { Icon } from 'svelte-icons-pack';
-  import { AiOutlineReload } from 'svelte-icons-pack/ai';
-  import { fade } from 'svelte/transition';
-
-  let expanded = false;
+  import { LuShuffle } from 'svelte-icons-pack/lu';
 </script>
 
-<button
-  on:mouseenter={() => (expanded = true)}
-  on:mouseleave={() => (expanded = false)}
-  class="relative overflow-hidden flex items-center justify-center rounded-[50px] px-4 py-2"
->
-  <Motion
-    animate={{
-      scaleX: expanded ? 1 : 0,
-    }}
-    transition={{
-      type: 'spring',
-      stiffness: 400,
-      damping: 30,
-    }}
-    let:motion
-  >
-    <div
-      use:motion
-      class="absolute inset-0 transform origin-center rounded-[50px] z-0"
-      style="background-color: var(--accent-color)"
-    />
-  </Motion>
-
-  <span class="relative z-10">
-    {#if expanded}
-      <span style="color: var(--title-color)" in:fade>
-        {$t('common.reloadImages')}
-      </span>
-    {:else}
-      <Icon src={AiOutlineReload} size="30" />
-    {/if}
-  </span>
+<button type="button" class="reload" on:click>
+  <span class="icon"><Icon src={LuShuffle} size="18" /></span>
+  <span>{$t('common.reloadImages')}</span>
 </button>
+
+<style>
+  .reload {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 20px 0 16px;
+    border-radius: var(--radius-md);
+    color: var(--title-color);
+    font-size: 15px;
+    background: rgba(85, 0, 255, 0.14);
+    border: 1px solid rgba(138, 92, 255, 0.35);
+    transition:
+      background 0.3s,
+      border-color 0.3s,
+      transform 0.3s var(--ease-out);
+  }
+
+  .reload:hover {
+    background: rgba(85, 0, 255, 0.32);
+    border-color: rgba(138, 92, 255, 0.8);
+  }
+
+  .reload:active {
+    transform: scale(0.97);
+  }
+
+  .icon {
+    display: grid;
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .reload:hover .icon {
+    transform: rotate(180deg);
+  }
+</style>

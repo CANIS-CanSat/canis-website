@@ -1,49 +1,43 @@
 <script>
-  import '/src/app.css';
   import Menu from '$lib/Menu.svelte';
-  import { Icon } from 'svelte-icons-pack';
-  import { LuLanguages } from 'svelte-icons-pack/lu';
-  import { locale, locales } from '$lib/translations';
-  import { fade } from 'svelte/transition';
-  import { socialLinks } from '$lib/utils';
-
-  let currentLocale = $locale;
-  let index = 0;
-  function cycleLocale() {
-    const nextIndex = (index + 1) % $locales.length;
-    locale.set($locales[nextIndex]);
-    index++;
-  }
-
-  $: currentLocale = $locale;
+  import LangSwitch from '$lib/LangSwitch.svelte';
 </script>
 
-<header class="absolute t-0 w-full z-[100]">
-  <nav
-    class="grid grid-cols-1 lg:grid-cols-2 items-center justify-center lg:justify-between p-5"
-  >
-    <div class="hidden lg:block">
-      <Menu />
-    </div>
-    <button
-      on:click={cycleLocale}
-      class="flex h-full items-center lg:justify-end justify-center icon-hover"
-    >
-      {#key currentLocale}
-        <p class="uppercase mr-5" in:fade>
-          {currentLocale}
-        </p>
-      {/key}
-      <Icon src={LuLanguages} />
-    </button>
+<header>
+  <nav class="shell">
+    <div class="menu"><Menu /></div>
+    <LangSwitch />
   </nav>
 </header>
 
-<style lang="stylus">
-  .icon-hover
-    transition:
-      color 0.3s ease-in-out
+<style>
+  header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+  }
 
-  .icon-hover:hover
-    color: var(--title-color)
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding-block: 20px;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    nav {
+      justify-content: space-between;
+    }
+
+    .menu {
+      display: block;
+    }
+  }
 </style>

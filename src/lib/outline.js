@@ -1,0 +1,49 @@
+// Draws a card's outline on hover as two lines that start at the top centre
+// and run around both sides to meet at the bottom centre. The lines are SVG
+// strokes revealed with stroke-dashoffset (see .card-outline in app.css), which
+// animates the same way in every browser.
+const NS = 'http://www.w3.org/2000/svg';
+
+export function outline(node) {
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'card-outline');
+  svg.setAttribute('aria-hidden', 'true');
+  const sides = [
+    document.createElementNS(NS, 'path'),
+    document.createElementNS(NS, 'path'),
+  ];
+  svg.append(...sides);
+  node.append(svg);
+
+  function update() {
+    const w = node.offsetWidth;
+    const h = node.offsetHeight;
+    if (!w || !h) return;
+    const radius = parseFloat(getComputedStyle(node).borderTopLeftRadius) || 0;
+    // half the stroke width inset, so the 1px line sits exactly on the edge
+    const a = 0.5;
+    const r = Math.max(0, Math.min(radius - a, w / 2 - a, h / 2 - a));
+    const cx = w / 2;
+    const right = `M ${cx} ${a} H ${w - a - r} A ${r} ${r} 0 0 1 ${w - a} ${a + r} V ${h - a - r} A ${r} ${r} 0 0 1 ${w - a - r} ${h - a} H ${cx}`;
+    const left = `M ${cx} ${a} H ${a + r} A ${r} ${r} 0 0 0 ${a} ${a + r} V ${h - a - r} A ${r} ${r} 0 0 0 ${a + r} ${h - a} H ${cx}`;
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    [right, left].forEach((d, i) => {
+      const path = sides[i];
+      path.setAttribute('d', d);
+      const length = Math.ceil(path.getTotalLength()) + 1;
+      path.style.strokeDasharray = `${length} ${length}`;
+      path.style.setProperty('--length', `${length}px`);
+    });
+  }
+
+  const observer = new ResizeObserver(update);
+  observer.observe(node);
+  update();
+
+  return {
+    destroy() {
+      observer.disconnect();
+      svg.remove();
+    },
+  };
+}

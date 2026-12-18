@@ -11,7 +11,8 @@
 
   let className = '';
   export { className as class };
-  let id = crypto.randomUUID().toString().slice(0, 10);
+  // crypto.randomUUID needs a secure context (fails on http://<LAN IP> while testing)
+  let id = 'dots-' + Math.random().toString(36).slice(2, 10);
 </script>
 
 <svg

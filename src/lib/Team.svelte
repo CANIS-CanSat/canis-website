@@ -1,26 +1,26 @@
 <script>
-  import TeamCard from '$lib/TeamCard.svelte';
-  import { t, locale } from '$lib/translations';
-  import { loadImages } from '$lib/utils';
   import { onMount } from 'svelte';
+  import TeamCard from '$lib/TeamCard.svelte';
+  import { t } from '$lib/translations';
+  import { loadImages } from '$lib/utils';
+  import { reveal } from '$lib/reveal';
+  import SectionHeading from '$lib/SectionHeading.svelte';
   import data from '$lib/lang/en/common.json';
-  import FadeIn from '$lib/FadeIn.svelte';
 
-  // Count only keys like "teamMember3", not "teamMember3Desc" or other prefixed keys
+  // Count only keys like "teamMember3", not "teamMember3Desc"
   const members = Object.keys(data)
     .filter((key) => /^teamMember\d+$/.test(key))
     .map((key) => Number(key.replace('teamMember', '')))
     .sort((a, b) => a - b);
 
-  const dir = 'assets/images/TeamPictures';
-  let images = [];
+  const paths = [];
+  loadImages(paths, 'assets/images/TeamPictures');
+  let avatars = [];
 
+  // The avatars are inlined so their strokes can take the accent colour.
   onMount(async () => {
-    await loadImages(images, dir);
-
-    // Fetch in parallel; one failed image shouldn't break the others
-    images = await Promise.all(
-      images.map(async (path) => {
+    avatars = await Promise.all(
+      paths.map(async (path) => {
         try {
           const res = await fetch(path);
           return res.ok ? await res.text() : null;
@@ -32,35 +32,48 @@
   });
 </script>
 
-<div class="relative w-full flex flex-col items-center mt-24">
-  <div class="text-center mb-5">
-    <FadeIn>
-      <h1
-        class="uppercase"
-        style="font-size: clamp(30px, 6vw, 65px); color: var(--subtitle-color)"
-      >
-        {$t('common.teamTitle')}
-      </h1>
-    </FadeIn>
-    <FadeIn>
-      <p class="m-5">
-        {$t('common.teamDesc')}
-      </p>
-    </FadeIn>
-  </div>
+<div class="shell section-pad">
+  <SectionHeading title={$t('common.teamTitle')} lead={$t('common.teamDesc')} />
 
-  <!-- Flex + justify-center: the odd 7th card ends up centered in its row -->
-  <ul class="w-11/12 max-w-6xl mx-auto flex flex-wrap justify-center gap-8 p-4">
-    {#each members as number (number)}
-      <li class="w-full xl:w-[calc(50%-1rem)]">
-        <FadeIn>
-          <TeamCard
-            src={images[number - 1]}
-            name={$t('common.teamMember' + number)}
-            desc={$t('common.teamMember' + number + 'Desc')}
-          />
-        </FadeIn>
+  <ul class="grid">
+    {#each members as number, i (number)}
+      <li use:reveal={{ delay: (i % 3) * 120 }}>
+        <TeamCard
+          src={avatars[number - 1]}
+          name={$t('common.teamMember' + number)}
+          desc={$t('common.teamMember' + number + 'Desc')}
+        />
       </li>
     {/each}
   </ul>
 </div>
+
+<style>
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(12px, 2vw, 24px);
+  }
+
+  /* flex + wrap keeps the odd last card centred */
+  .grid > li {
+    flex: 0 1 100%;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .grid > li {
+      flex-basis: calc((100% - clamp(12px, 2vw, 24px)) / 2);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid > li {
+      flex-basis: calc((100% - 2 * clamp(12px, 2vw, 24px)) / 3);
+    }
+  }
+</style>

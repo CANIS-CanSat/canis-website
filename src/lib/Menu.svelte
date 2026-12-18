@@ -1,97 +1,113 @@
 <script>
-  import '../app.css';
-  import { Motion } from 'svelte-motion';
-  import { fade } from 'svelte/transition';
-  import MenuElem from '$lib/MenuElem.svelte';
-  import { t, locale } from '$lib/translations';
   import * as animateScroll from 'svelte-scrollto';
-  import { triggerAnimation } from '$lib/animationTrigger';
+  import { t } from '$lib/translations';
 
+  const items = [
+    { key: 'menuComp', id: 'competition' },
+    { key: 'menuMission', id: 'mission' },
+    { key: 'menuSat', id: 'cansat' },
+    { key: 'menuTeam', id: 'team' },
+  ];
+
+  // a highlight pill slides under the hovered item
   let left = 0;
   let width = 0;
-  let opacity = 0;
-  let positionMotion = (node) => {
-    let refNode = () => {
-      let mint = node.getBoundingClientRect();
-      left = node.offsetLeft;
-      width = mint.width;
-      opacity = 1;
-    };
-    node.addEventListener('mouseenter', refNode);
-    return {
-      destroy() {
-        node.removeEventListener('mouseenter', refNode);
-      },
-    };
-  };
+  let visible = false;
+  let instant = false;
 
-  let currentLocale = $locale;
-  $: currentLocale = $locale;
+  function track(event) {
+    const el = event.currentTarget;
+    // appear in place instead of sliding in from the last position
+    instant = !visible;
+    left = el.offsetLeft;
+    width = el.offsetWidth;
+    visible = true;
+    if (instant) requestAnimationFrame(() => (instant = false));
+  }
 
-  function navTo(path) {
-    triggerAnimation();
-    if (window.location.pathname == '/') {
-      animateScroll.scrollTo({ element: path });
-    } else {
-      window.location.href = '/' + path;
-    }
+  function go(event, id) {
+    if (location.pathname !== '/') return; // the link takes us to the home page
+    event.preventDefault();
+    animateScroll.scrollTo({ element: '#' + id, duration: 1000 });
   }
 </script>
 
-<ul
-  on:mouseleave={() => {
-    width = width;
-    left = left;
-    opacity = 0;
-  }}
-  class="relative w-full grid grid-cols-2 sm:grid-cols-none sm:grid-none sm:flex rounded-full p-1"
->
-  {#key currentLocale}
-    <div use:positionMotion in:fade class="icon-hover">
-      <MenuElem
-        text={$t('common.menuComp')}
-        onClick={() => navTo('#competition')}
-      />
-    </div>
-    <div use:positionMotion in:fade class="icon-hover">
-      <MenuElem
-        text={$t('common.menuMission')}
-        onClick={() => navTo('#mission')}
-      />
-    </div>
-    <div use:positionMotion in:fade class="icon-hover">
-      <MenuElem text={$t('common.menuSat')} onClick={() => navTo('#cansat')} />
-    </div>
-    <div use:positionMotion in:fade class="icon-hover">
-      <MenuElem text={$t('common.menuTeam')} onClick={() => navTo('#team')} />
-    </div>
-  {/key}
-  <Motion
-    animate={{
-      left: left,
-      width: width,
-      opacity: opacity,
-    }}
-    transition={{
-      type: 'spring',
-      stiffness: 400,
-      damping: 30,
-    }}
-    let:motion
-  >
-    <li
-      use:motion
-      class="absolute z-0 h-7 rounded-full md:h-12"
-      style="background-color: var(--accent-color)"
-    ></li>
-  </Motion>
+<ul on:mouseleave={() => (visible = false)}>
+  <li
+    class="pill"
+    class:visible
+    class:instant
+    style="transform: translateX({left}px); width: {width}px"
+    aria-hidden="true"
+  />
+  {#each items as item}
+    <li>
+      <a
+        href="/#{item.id}"
+        on:mouseenter={track}
+        on:focus={track}
+        on:blur={() => (visible = false)}
+        on:click={(e) => go(e, item.id)}
+      >
+        {$t('common.' + item.key)}
+      </a>
+    </li>
+  {/each}
 </ul>
 
-<style lang="stylus">
-  :global(.icon-hover p)
-    transition:
-      color 0.3s ease-in-out
+<style>
+  ul {
+    position: relative;
+    display: flex;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    border-radius: var(--radius-lg);
+    background: rgba(3, 12, 33, 0.35);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
 
-  :global(.icon-hover:hover p)
-    color: var(--title-color)
+  .pill {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    border-radius: var(--radius-sm);
+    background: var(--accent-color);
+    box-shadow: 0 6px 24px -6px rgba(85, 0, 255, 0.9);
+    opacity: 0;
+    transition:
+      transform 0.45s cubic-bezier(0.34, 1.4, 0.5, 1),
+      width 0.45s cubic-bezier(0.34, 1.4, 0.5, 1),
+      opacity 0.25s;
+  }
+
+  .pill.instant {
+    transition: opacity 0.25s;
+  }
+
+  .pill.visible {
+    opacity: 1;
+  }
+
+  a {
+    position: relative;
+    display: block;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    color: var(--font-color);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.3s;
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: var(--title-color);
+    outline: none;
+  }
 </style>

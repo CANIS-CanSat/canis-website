@@ -1,4 +1,5 @@
 <script>
+  import '../app.css';
   import Nav from '$lib/Nav.svelte';
   import { Modals, closeModal } from 'svelte-modals';
   import { fade } from 'svelte/transition';
@@ -28,17 +29,23 @@
 
 <Nav />
 <Modals>
-  <div transition:fade on:click={closeModal} slot="backdrop" class="backdrop" />
+  <div
+    transition:fade
+    on:click={closeModal}
+    slot="backdrop"
+    class="backdrop"
+    role="presentation"
+  />
 </Modals>
 <slot />
 
-<style lang="stylus">
-  .backdrop
-    position: fixed
-    top: 0
-    bottom: 0
-    left: 0
-    right: 0
-    background: rgba(0, 0, 0, 0.5)
-    filter: blur(2px)
+<style>
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(1, 4, 14, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
 </style>

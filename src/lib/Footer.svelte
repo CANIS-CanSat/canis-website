@@ -1,10 +1,17 @@
-<footer
-  class="relative flex flex-col md:flex-row items-center justify-between p-4 mt-32 space-y-4 md:space-y-0"
-  style="background-color: var(--section1-bg2)"
->
-  <div class="text-sm order-2 md:order-1">
-    &copy {new Date().getFullYear()} CANIS Team
-  </div>
-
-  <div class="text-sm text-right order-3">Website by Gergő Gosztolya</div>
+<footer class="footer">
+  <p>&copy; {new Date().getFullYear()} CANIS Team</p>
 </footer>
+
+<style>
+  .footer {
+    position: relative;
+    z-index: 1;
+    padding: clamp(72px, 12vh, 140px) 20px 32px;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  p {
+    margin: 0;
+  }
+</style>

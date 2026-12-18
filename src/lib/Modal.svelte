@@ -1,74 +1,88 @@
 <script>
-  import '../app.css';
-  import { preventScroll } from '$lib/utils';
-  import { onMount, onDestroy } from 'svelte';
+  import { onMount } from 'svelte';
+  import { fade, scale } from 'svelte/transition';
   import { closeModal } from 'svelte-modals';
+  import { Icon } from 'svelte-icons-pack';
+  import { LuX } from 'svelte-icons-pack/lu';
+  import { t } from '$lib/translations';
 
   export let isOpen;
   export let img;
 
   onMount(() => {
-    document.addEventListener('touchmove', preventScroll, {
-      passive: false,
-    });
-    document.addEventListener('wheel', preventScroll, {
-      passive: false,
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') {
-        closeModal();
-      }
-    });
-  });
-
-  onDestroy(() => {
-    document.removeEventListener('touchmove', preventScroll);
-    document.removeEventListener('wheel', preventScroll);
+    const onKey = (event) => {
+      if (event.key === 'Escape') closeModal();
+    };
+    const { overflow } = document.documentElement.style;
+    document.documentElement.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.documentElement.style.overflow = overflow;
+      document.removeEventListener('keydown', onKey);
+    };
   });
 </script>
 
 {#if isOpen}
-  <div class="backdrop" />
-  <div role="dialog" class="modal">
+  <!-- clicking the empty area around the photo closes it; Escape is handled above -->
+  <!-- svelte-ignore a11y-no-noninteractive-element-interactions a11y-click-events-have-key-events -->
+  <div
+    role="dialog"
+    aria-modal="true"
+    class="modal"
+    on:click|self={closeModal}
+    tabindex="-1"
+  >
     <img
-      class="z-[9] max-w-[90vw] max-h-[90vh] rounded-[25px] image"
+      class="image"
       src={img}
+      alt=""
+      in:scale={{ start: 0.94, duration: 350 }}
+      out:fade={{ duration: 200 }}
     />
-    <button
-      class="flex z-[10] actions aspect-square items-center justify-center text-center"
-      on:click={closeModal}
-    >
-      X
+    <button class="close" on:click={closeModal} aria-label={$t('common.close')}>
+      <Icon src={LuX} size="22" />
     </button>
   </div>
 {/if}
 
-<style lang="stylus">
-  .modal
-    position: fixed
-    top: 50%
-    left: 50%
-    transform: translate(-50%, -50%)
-    display: flex
-    justify-content: center
-    align-items: center
-    z-index: 1000
+<style>
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
 
-  .image
-    border: 2px solid var(--accent-color)
+  .image {
+    max-width: min(92vw, 1400px);
+    max-height: 86vh;
+    border-radius: var(--radius-md);
+    box-shadow:
+      0 30px 90px -20px rgba(0, 0, 0, 0.9),
+      0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
 
-  .actions
-    width: 40px
-    height: 40px
-    position: absolute
-    top: 0
-    left: 0
-    padding: 7.5px
-    margin: 20px
-    border-radius: 50%
-    background-color: var(--primary-bg)
-    color: var(--accent-color)
-    transition: transform 0.3s ease
-    &:hover
-      transform: scale(1.1)
+  .close {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-md);
+    color: #fff;
+    background: rgba(3, 12, 33, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.3s;
+  }
+
+  .close:hover {
+    background: var(--accent-color);
+  }
 </style>

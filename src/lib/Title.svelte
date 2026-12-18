@@ -1,5 +1,4 @@
 <script>
-  import '../app.css';
   import { t, locale } from '$lib/translations';
 </script>
 
@@ -30,6 +29,11 @@
     height: fit-content
     padding: 0 2rem
     color: var(--title-color)
+
+  // very narrow phones: keep CANIS within the screen
+  @media (max-width: 416px)
+    .title
+      font-size: 24vw
 
   .subtitle
     font-size: clamp(20px, 1.25vw, 30px)
