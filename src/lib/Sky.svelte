@@ -18,6 +18,19 @@
     const NAVY = [3, 12, 33]; // --primary-bg
     const HORIZON = [85, 0, 255]; // --accent-color
 
+    // Phone browsers paint the areas behind their status bar and toolbars with
+    // the page background (and theme-color): keep both in step with the sky,
+    // so there is no navy band above and below the black landing page.
+    const root = document.documentElement;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    let pageColour = '';
+    function syncPageColour(colour) {
+      if (colour === pageColour) return;
+      pageColour = colour;
+      root.style.backgroundColor = colour;
+      themeMeta?.setAttribute('content', colour);
+    }
+
     let w = 0;
     let h = 0;
     let dpr = 1;
@@ -98,6 +111,7 @@
       // background: landing black (with its soft centre glow) -> page navy
       const base = mixRgb(SKY, NAVY, e);
       ctx.fillStyle = `rgb(${base})`;
+      syncPageColour(`rgb(${base})`);
       ctx.fillRect(0, 0, w, h);
       const glowA = 1 - e;
       if (glowA > 0.01) {
@@ -246,6 +260,7 @@
     addEventListener('resize', onResize);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
+      root.style.backgroundColor = '';
       cancelAnimationFrame(frame);
       removeEventListener('scroll', wake);
       removeEventListener('resize', onResize);
