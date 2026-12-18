@@ -8,13 +8,17 @@
     "build": "vite build --debug",
     "deploy": "pnpm build && wrangler deploy",
     "preview": "vite preview",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "models": "node tools/models/build.mjs",
+    "models:check": "DUMP=node_modules/.cache/models node tools/models/build.mjs && node tools/models/check.mjs node_modules/.cache/models"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.11",
     "@sveltejs/kit": "^2.0.0",
     "@sveltejs/vite-plugin-svelte": "^3.0.0",
     "autoprefixer": "^10.4.20",
+    "meshoptimizer": "^0.22.0",
+    "occt-import-js": "^0.0.23",
     "postcss": "^8.4.47",
     "prettier": "^3.3.3",
     "prettier-plugin-svelte": "^3.2.7",
@@ -29,13 +33,13 @@
     "@egjs/svelte-grid": "^1.16.0",
     "atropos": "^2.0.2",
     "clsx": "^2.1.1",
-    "scrolly-video": "^0.0.24",
     "stylus": "^0.63.0",
     "svelte-icons-pack": "^3.1.3",
     "svelte-modals": "^1.3.0",
     "svelte-preprocess": "^6.0.3",
     "svelte-scrollto": "^0.2.0",
     "sveltekit-i18n": "^2.4.2",
-    "tailwind-merge": "^2.5.4"
+    "tailwind-merge": "^2.5.4",
+    "three": "^0.187.0"
   }
 }

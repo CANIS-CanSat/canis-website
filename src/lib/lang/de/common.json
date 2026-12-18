@@ -36,8 +36,139 @@
   "mission2026Note": "Wir hatten uns für das Finale qualifiziert, haben uns aber im Mai 2026 nach wiederholten Verschiebungen durch die Veranstalter vom Wettbewerb zurückgezogen.",
   "missionRepo": "Open-Source-Archiv auf GitHub",
   "satTitle": "Unsere CanSats",
-  "satLead": "Scrolle durch die Animation und sieh dir das Innenleben an. Wechsle zwischen dem CanSat von 2025 und dem DroneSat von 2026.",
-  "satUnavailable": "Die Animation konnte nicht geladen werden.",
+  "satLead": "Nimm unsere CanSats auseinander und erkunde jedes Teil in 3D.",
+  "satUnavailable": "Das 3D-Modell konnte nicht geladen werden.",
+  "modelExplore": "Modell erkunden",
+  "model2025Name": "CANIS CanSat",
+  "model2026Name": "CANIS DroneSat",
+  "modelExplode": "Zerlegen",
+  "modelAssemble": "Zusammensetzen",
+  "modelHintMouse": "Ziehen zum Drehen · Scrollen zum Zoomen · Auf ein Teil zeigen, um mehr zu erfahren",
+  "modelHintTouch": "Ziehen zum Drehen · Mit zwei Fingern zoomen · Auf ein Teil tippen, um mehr zu erfahren",
+  "parts2025": {
+    "upperBody": {
+      "name": "Oberteil",
+      "desc": "3D-gedrucktes PLA. Sechs Finnen stabilisieren den Abstieg, sechs Löcher halten die Fallschirmleinen, und die Lüftungsöffnungen lassen Luft an die Sensoren."
+    },
+    "lowerBody": {
+      "name": "Unterteil",
+      "desc": "Der dicke Boden schützt die Elektronik bei der Landung. Durch die Öffnungen erreicht man den USB-C-Anschluss und den Remove-before-flight-Stift."
+    },
+    "frame": {
+      "name": "Elektronikblock",
+      "desc": "Der gedruckte Rahmen, an dem alles verschraubt ist. Der Akku sitzt darin, und Aussparungen halten die Kabel ordentlich."
+    },
+    "cdh": {
+      "name": "Steuer- und Datenplatine",
+      "desc": "Unsere eigene Hauptplatine. Sie verbindet den Computer, das GPS, das Funkmodul und den Bewegungssensor."
+    },
+    "feather": {
+      "name": "Hauptcomputer",
+      "desc": "Ein Adafruit Feather RP2350. Er liest die Sensoren aus, speichert die Daten und sendet sie an die Bodenstation."
+    },
+    "gps": {
+      "name": "GPS",
+      "desc": "Adafruit Mini GPS PA1010D mit eingebauter Antenne. Aus seiner Spur rekonstruieren wir den Abstieg als 3D-Animation."
+    },
+    "radio": {
+      "name": "LoRa-Funk",
+      "desc": "Adafruit RFM96W auf 434 MHz. Es sendet die Messwerte live an die Bodenstation und wurde auf 4 km Entfernung getestet."
+    },
+    "imu": {
+      "name": "Bewegungssensor",
+      "desc": "Eine TDK InvenSense ICM-20948 IMU, die Beschleunigung, Drehung und Magnetfeld misst."
+    },
+    "rbf": {
+      "name": "Remove-before-flight-Buchse",
+      "desc": "Solange der Stecker steckt, bleibt der Computer aus. Wird er vor dem Start gezogen, beginnt die Mission."
+    },
+    "buzzer": {
+      "name": "Summer",
+      "desc": "Piept nach der Landung, damit man den CanSat leichter findet."
+    },
+    "osb": {
+      "name": "Äußerer Sensorblock",
+      "desc": "Unsere eigene Sensorplatine mit einem Bosch BME688 und einem BME280. Sie misst Temperatur, Luftfeuchtigkeit, Druck und VOC-Werte. Zur Redundanz gibt es auf jeder Seite eine."
+    },
+    "battery": {
+      "name": "Akku",
+      "desc": "Ein 3,7-V-LiPo mit 1200 mAh im Elektronikblock. Er hält den CanSat nach der Landung noch stundenlang in Betrieb."
+    },
+    "camera": {
+      "name": "Kamera",
+      "desc": "Eine ESP32-CAM, die während des Flugs durch ein Fenster im Unterteil Weitwinkelfotos aufnimmt."
+    },
+    "cameraBlock": {
+      "name": "Kamerablock",
+      "desc": "Hält die ESP32-CAM und ist mit dem Elektronikblock verschraubt."
+    },
+    "airtag": {
+      "name": "AirTag-Halter",
+      "desc": "Trägt einen AirTag, damit der CanSat nach der Landung gefunden werden kann."
+    },
+    "cover": {
+      "name": "Bodendeckel",
+      "desc": "Verschließt die Öffnung im Boden des Unterteils."
+    }
+  },
+  "parts2026": {
+    "upperBody": {
+      "name": "Oberteil",
+      "desc": "Der Hauptrahmen. Er beherbergt den Flugcontroller, das GPS und den Videosender und trägt die vier Klapparme."
+    },
+    "arm": {
+      "name": "Klapparm",
+      "desc": "Schwenkt an einer einzigen Schraube um 90°. Gummibänder klappen die Arme auf, sobald die Sperre sie freigibt; am Ende sitzt ein bürstenloser Motor mit 2-Zoll-Propeller."
+    },
+    "servoMount": {
+      "name": "Servoscheibe",
+      "desc": "Die obere, fest verschraubte Scheibe. Zwei Linearservos darauf drehen die Sperrscheibe darunter."
+    },
+    "lock": {
+      "name": "Sperrscheibe",
+      "desc": "Dreht sich frei. Sie hält die Arme eingeklappt, bis die Servos sie drehen und die Arme freigeben."
+    },
+    "lowerBody": {
+      "name": "Unterteil",
+      "desc": "Ein einziges Druckteil mit Fächern für Kamera, Funkmodul, Optical-Flow- und LiDAR-Sensor und Akku. Es rastet mit 32 Magneten am Oberteil ein."
+    },
+    "motor": {
+      "name": "Motor und Propeller",
+      "desc": "An jedem Arm ein bürstenloser BETAFPV-1103-Motor mit 8500 KV und ein Zwei-Zoll-Propeller Gemfan 2015. Eingeklappt liegen die Blätter in Nuten des Körpers, innerhalb der 66 mm Durchmesser."
+    },
+    "servos": {
+      "name": "Servos",
+      "desc": "Zwei lineare Mikroservos auf der Servoscheibe. Sie drehen die Sperrscheibe, die die Arme eingeklappt hält, bis die Drohne von der Rakete frei ist."
+    },
+    "battery": {
+      "name": "Akku",
+      "desc": "Ein Tattu R-Line 4S LiPo: 14,8 V, 850 mAh. Er versorgt die Motoren und die Elektronik für etwa viereinhalb Minuten Flug."
+    },
+    "flow": {
+      "name": "Optical Flow und LiDAR",
+      "desc": "Ein MicoAir MTF-02P, der durch den Boden nach unten blickt. Er misst für eine sanfte Landung die Höhe über dem Boden und die Drift und erkennt die Trennung von der Rakete."
+    },
+    "camera": {
+      "name": "Kamera",
+      "desc": "Eine Walksnail Avatar Nano, die aus dem Unterteil blickt. Sie zeichnet den Flug in HD auf und überträgt ihn live zum Boden."
+    },
+    "receiver": {
+      "name": "Funkempfänger",
+      "desc": "Ein ExpressLRS-Empfänger BETAFPV SuperX Mono auf 868 MHz. Über ihn kommen die Befehle der Bodenstation, und die MAVLink-Telemetrie geht zurück an QGroundControl."
+    },
+    "gps": {
+      "name": "GPS",
+      "desc": "Ein GNSS-Modul MicoAir MG-A01 mit u-blox-Chip, oben eingepresst, wo es den Himmel sieht. Es führt die Drohne zur Landezone."
+    },
+    "fc": {
+      "name": "Flugcontroller",
+      "desc": "Ein MicoAir743-AIO mit ArduPilot, STM32H743, IMU, Barometer und eingebautem 35-A-ESC. Er hält die Drohne stabil und steuert sie."
+    },
+    "vtx": {
+      "name": "Videosender",
+      "desc": "Der Walksnail-Avatar-Sender, an denselben vier Schrauben wie der Flugcontroller. Er sendet das Kamerabild zum Boden."
+    }
+  },
   "teamTitle": "Über unser Team",
   "teamDesc": "Wir sind Schüler des Szegedi Radnóti Miklós Kísérleti Gimnázium.",
   "teamMember1": "Gergő Miszori",

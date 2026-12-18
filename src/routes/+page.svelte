@@ -3,7 +3,7 @@
   import Frontpage from '$lib/Frontpage.svelte';
   import Competition from '$lib/Competition.svelte';
   import Mission from '$lib/Mission.svelte';
-  import VideoScroll from '$lib/VideoScroll.svelte';
+  import CanSats from '$lib/CanSats.svelte';
   import Team from '$lib/Team.svelte';
   import Gallery from '$lib/Gallery.svelte';
   import FollowUs from '$lib/FollowUs.svelte';
@@ -32,7 +32,7 @@
     <Mission />
   </section>
   <section class="section" id="cansat">
-    <VideoScroll />
+    <CanSats />
   </section>
   <section class="section" id="team">
     <Team />

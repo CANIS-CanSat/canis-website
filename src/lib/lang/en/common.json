@@ -36,8 +36,139 @@
   "mission2026Note": "We qualified for the finals, but withdrew from the competition in May 2026 after repeated postponements by the organizers.",
   "missionRepo": "Open-source archive on GitHub",
   "satTitle": "Our CanSats",
-  "satLead": "Scroll through the animation to see what is inside. Switch between the 2025 CanSat and the 2026 DroneSat.",
-  "satUnavailable": "The animation could not be loaded.",
+  "satLead": "Take our CanSats apart and explore every part in 3D.",
+  "satUnavailable": "The 3D model could not be loaded.",
+  "modelExplore": "Explore model",
+  "model2025Name": "CANIS CanSat",
+  "model2026Name": "CANIS DroneSat",
+  "modelExplode": "Take apart",
+  "modelAssemble": "Put together",
+  "modelHintMouse": "Drag to rotate · Scroll to zoom · Point at a part to learn about it",
+  "modelHintTouch": "Drag to rotate · Pinch to zoom · Tap a part to learn about it",
+  "parts2025": {
+    "upperBody": {
+      "name": "Upper body",
+      "desc": "3D-printed PLA. Six fins steady the descent, six holes hold the parachute cords, and the vents let air reach the sensors."
+    },
+    "lowerBody": {
+      "name": "Lower body",
+      "desc": "Its thick bottom protects the electronics on landing. Openings give access to the USB-C port and the remove-before-flight pin."
+    },
+    "frame": {
+      "name": "Electronics block",
+      "desc": "The printed frame everything is screwed to. The battery sits inside it, and cut-outs keep the cables tidy."
+    },
+    "cdh": {
+      "name": "Command and data handling board",
+      "desc": "Our own main circuit board. It connects the computer, the GPS, the radio and the motion sensor."
+    },
+    "feather": {
+      "name": "Main computer",
+      "desc": "An Adafruit Feather RP2350. It reads the sensors, stores the data and sends it to the ground station."
+    },
+    "gps": {
+      "name": "GPS",
+      "desc": "Adafruit Mini GPS PA1010D with a built-in antenna. Its track lets us rebuild the descent as a 3D animation."
+    },
+    "radio": {
+      "name": "LoRa radio",
+      "desc": "Adafruit RFM96W on 434 MHz. It streams the measurements to the ground station and was tested at a distance of 4 km."
+    },
+    "imu": {
+      "name": "Motion sensor",
+      "desc": "A TDK InvenSense ICM-20948 IMU that measures acceleration, rotation and the magnetic field."
+    },
+    "rbf": {
+      "name": "Remove-before-flight jack",
+      "desc": "While the plug is in, the computer stays switched off. Pulling it before launch starts the mission."
+    },
+    "buzzer": {
+      "name": "Buzzer",
+      "desc": "Beeps after landing, so the CanSat is easier to find."
+    },
+    "osb": {
+      "name": "Outer sensor block",
+      "desc": "Our own sensor board with a Bosch BME688 and a BME280. It measures temperature, humidity, pressure and VOC levels. There is one on each side, for redundancy."
+    },
+    "battery": {
+      "name": "Battery",
+      "desc": "A 3.7 V, 1200 mAh LiPo inside the electronics block. It keeps the CanSat running for hours after landing."
+    },
+    "camera": {
+      "name": "Camera",
+      "desc": "An ESP32-CAM that takes wide-angle pictures during the flight through a window in the lower body."
+    },
+    "cameraBlock": {
+      "name": "Camera block",
+      "desc": "Holds the ESP32-CAM and is screwed to the electronics block."
+    },
+    "airtag": {
+      "name": "AirTag holder",
+      "desc": "Carries an AirTag, so the CanSat can be tracked down after landing."
+    },
+    "cover": {
+      "name": "Bottom cover",
+      "desc": "Closes the opening in the bottom of the lower body."
+    }
+  },
+  "parts2026": {
+    "upperBody": {
+      "name": "Upper body",
+      "desc": "The main frame. It houses the flight controller, the GPS and the video transmitter, and carries the four folding arms."
+    },
+    "arm": {
+      "name": "Folding arm",
+      "desc": "Swings 90° on a single screw. Rubber bands pull the arms open once the lock releases them; a brushless motor with a 2-inch propeller sits on the end."
+    },
+    "servoMount": {
+      "name": "Servo disk",
+      "desc": "The upper disk, screwed in place. Two linear servos on it turn the lock disk below."
+    },
+    "lock": {
+      "name": "Lock disk",
+      "desc": "Turns freely. It keeps the arms folded until the servos turn it to release them."
+    },
+    "lowerBody": {
+      "name": "Lower body",
+      "desc": "One printed piece with slots for the camera, the radio, the optical flow and LiDAR sensor, and the battery. It clicks onto the upper body with 32 magnets."
+    },
+    "motor": {
+      "name": "Motor and propeller",
+      "desc": "A BETAFPV 1103 8500 KV brushless motor with a two-inch Gemfan 2015 propeller on each arm. Folded, the blades lie in grooves in the body, inside the 66 mm diameter."
+    },
+    "servos": {
+      "name": "Servos",
+      "desc": "Two linear micro servos on the servo disk. They turn the lock disk, which holds the arms folded until the drone is clear of the rocket."
+    },
+    "battery": {
+      "name": "Battery",
+      "desc": "A Tattu R-Line 4S LiPo: 14.8 V, 850 mAh. It powers the motors and the electronics for about four and a half minutes of flight."
+    },
+    "flow": {
+      "name": "Optical flow and LiDAR",
+      "desc": "A MicoAir MTF-02P looking down through the floor. It measures the height above the ground and the drift, for a smooth landing, and detects the separation from the rocket."
+    },
+    "camera": {
+      "name": "Camera",
+      "desc": "A Walksnail Avatar Nano looking out of the lower body. It records HD video of the flight and streams it to the ground."
+    },
+    "receiver": {
+      "name": "Radio receiver",
+      "desc": "A BETAFPV SuperX Mono ExpressLRS receiver on 868 MHz. Commands come in from the ground station, MAVLink telemetry goes back to QGroundControl."
+    },
+    "gps": {
+      "name": "GPS",
+      "desc": "A MicoAir MG-A01 u-blox GNSS module, press-fit into the top where it sees the sky. It guides the drone to the landing zone."
+    },
+    "fc": {
+      "name": "Flight controller",
+      "desc": "A MicoAir743-AIO running ArduPilot, with an STM32H743, an IMU, a barometer and a built-in 35 A ESC. It keeps the drone stable and steers it."
+    },
+    "vtx": {
+      "name": "Video transmitter",
+      "desc": "The Walksnail Avatar transmitter, on the same four screws as the flight controller. It sends the camera picture to the ground."
+    }
+  },
   "teamTitle": "About our team",
   "teamDesc": "We are students from the Szegedi Radnóti Miklós Kísérleti Gimnázium.",
   "teamMember1": "Gergő Miszori",

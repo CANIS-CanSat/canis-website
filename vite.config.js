@@ -28,4 +28,9 @@ export default defineConfig({
   define: {
     __IMAGE_LISTS__: JSON.stringify(listImageDirs()),
   },
+  build: {
+    // three.js (about 650 kB) is its own chunk, loaded only when the CanSat
+    // models come close to the viewport
+    chunkSizeWarningLimit: 700,
+  },
 });

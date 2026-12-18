@@ -36,8 +36,139 @@
   "mission2026Note": "Bejutottunk a döntőbe, de a szervezők ismételt halasztásai miatt 2026 májusában visszaléptünk a versenytől.",
   "missionRepo": "Nyílt forráskódú archívum a GitHubon",
   "satTitle": "A CanSatjeink",
-  "satLead": "Görgess végig az animáción, és nézd meg, mi van belül. Válts a 2025-ös CanSat és a 2026-os DroneSat között.",
-  "satUnavailable": "Az animációt nem sikerült betölteni.",
+  "satLead": "Szedd szét a CanSatjeinket, és fedezd fel 3D-ben minden alkatrészüket.",
+  "satUnavailable": "A 3D modellt nem sikerült betölteni.",
+  "modelExplore": "Modell felfedezése",
+  "model2025Name": "CANIS CanSat",
+  "model2026Name": "CANIS DroneSat",
+  "modelExplode": "Szétszedés",
+  "modelAssemble": "Összerakás",
+  "modelHintMouse": "Húzd a forgatáshoz · Görgess a nagyításhoz · Mutass egy alkatrészre a leírásért",
+  "modelHintTouch": "Húzd a forgatáshoz · Csípd a nagyításhoz · Koppints egy alkatrészre a leírásért",
+  "parts2025": {
+    "upperBody": {
+      "name": "Felső test",
+      "desc": "3D-nyomtatott PLA. Hat szárny stabilizálja az ereszkedést, hat furatba kerülnek az ejtőernyő zsinórjai, a szellőzők pedig levegőt engednek a szenzorokhoz."
+    },
+    "lowerBody": {
+      "name": "Alsó test",
+      "desc": "Vastag alja védi az elektronikát a földet éréskor. A nyílásain át elérhető az USB-C port és a remove-before-flight csap."
+    },
+    "frame": {
+      "name": "Elektronikai blokk",
+      "desc": "A nyomtatott váz, amelyre minden fel van csavarozva. Benne ül az akkumulátor, a kivágásai pedig rendben tartják a kábeleket."
+    },
+    "cdh": {
+      "name": "Vezérlő- és adatkezelő panel",
+      "desc": "Saját tervezésű fő áramköri lapunk. Összeköti a számítógépet, a GPS-t, a rádiót és a mozgásérzékelőt."
+    },
+    "feather": {
+      "name": "Fő számítógép",
+      "desc": "Egy Adafruit Feather RP2350. Kiolvassa a szenzorokat, tárolja az adatokat, és elküldi őket a földi állomásnak."
+    },
+    "gps": {
+      "name": "GPS",
+      "desc": "Adafruit Mini GPS PA1010D beépített antennával. A nyomvonalából 3D animációként rekonstruáljuk az ereszkedést."
+    },
+    "radio": {
+      "name": "LoRa rádió",
+      "desc": "Adafruit RFM96W 434 MHz-en. Élőben küldi a méréseket a földi állomásnak; 4 km-es távolságon is teszteltük."
+    },
+    "imu": {
+      "name": "Mozgásérzékelő",
+      "desc": "TDK InvenSense ICM-20948 IMU, amely a gyorsulást, a forgást és a mágneses teret méri."
+    },
+    "rbf": {
+      "name": "Remove-before-flight csatlakozó",
+      "desc": "Amíg a dugó benne van, a számítógép kikapcsolva marad. Kilövés előtt kihúzva indul a küldetés."
+    },
+    "buzzer": {
+      "name": "Csipogó",
+      "desc": "Leszállás után csipog, így könnyebb megtalálni a CanSatet."
+    },
+    "osb": {
+      "name": "Külső szenzorblokk",
+      "desc": "Saját szenzorpanelünk egy Bosch BME688-cal és egy BME280-nal. Hőmérsékletet, páratartalmat, nyomást és VOC-szintet mér. A redundancia miatt mindkét oldalon van egy."
+    },
+    "battery": {
+      "name": "Akkumulátor",
+      "desc": "3,7 V-os, 1200 mAh-s LiPo az elektronikai blokk belsejében. Leszállás után is órákig működteti a CanSatet."
+    },
+    "camera": {
+      "name": "Kamera",
+      "desc": "ESP32-CAM, amely repülés közben nagy látószögű képeket készít az alsó test ablakán keresztül."
+    },
+    "cameraBlock": {
+      "name": "Kamerablokk",
+      "desc": "Tartja az ESP32-CAM-et, és az elektronikai blokkhoz van csavarozva."
+    },
+    "airtag": {
+      "name": "AirTag-tartó",
+      "desc": "Egy AirTaget hordoz, hogy leszállás után megtaláljuk a CanSatet."
+    },
+    "cover": {
+      "name": "Alsó fedél",
+      "desc": "Lezárja az alsó test alján lévő nyílást."
+    }
+  },
+  "parts2026": {
+    "upperBody": {
+      "name": "Felső test",
+      "desc": "A fő váz. Itt kap helyet a repülésvezérlő, a GPS és a videóadó, és ehhez csatlakozik a négy összecsukható kar."
+    },
+    "arm": {
+      "name": "Összecsukható kar",
+      "desc": "Egyetlen csavar körül fordul el 90°-ot. Amikor a zár elengedi, gumiszalagok nyitják ki a karokat; a végükön egy kefe nélküli motor ül 2 colos légcsavarral."
+    },
+    "servoMount": {
+      "name": "Szervótárcsa",
+      "desc": "A felső, rögzített tárcsa. A rajta lévő két lineáris szervó forgatja el az alatta lévő zártárcsát."
+    },
+    "lock": {
+      "name": "Zártárcsa",
+      "desc": "Szabadon forog. Összecsukva tartja a karokat, amíg a szervók el nem fordítják, hogy elengedje őket."
+    },
+    "lowerBody": {
+      "name": "Alsó test",
+      "desc": "Egyetlen nyomtatott darab, hellyel a kamerának, a rádiónak, az optical flow és LiDAR szenzornak és az akkumulátornak. 32 mágnessel kattan a felső testre."
+    },
+    "motor": {
+      "name": "Motor és légcsavar",
+      "desc": "Mindegyik karon egy BETAFPV 1103 8500 KV-os kefe nélküli motor egy kétcolos Gemfan 2015 légcsavarral. Összecsukva a lapátok a test vájataiba simulnak, a 66 mm-es átmérőn belül."
+    },
+    "servos": {
+      "name": "Szervók",
+      "desc": "Két lineáris mikroszervó a szervótárcsán. Ezek forgatják a zárótárcsát, amely összecsukva tartja a karokat, amíg a drón el nem távolodik a rakétától."
+    },
+    "battery": {
+      "name": "Akkumulátor",
+      "desc": "Tattu R-Line 4S LiPo: 14,8 V, 850 mAh. Körülbelül négy és fél percnyi repülésig táplálja a motorokat és az elektronikát."
+    },
+    "flow": {
+      "name": "Optical flow és LiDAR",
+      "desc": "Az aljzaton át lefelé néző MicoAir MTF-02P. A sima leszálláshoz méri a talajtól való magasságot és a sodródást, és érzékeli a rakétáról való leválást."
+    },
+    "camera": {
+      "name": "Kamera",
+      "desc": "Az alsó testből kinéző Walksnail Avatar Nano. HD videót rögzít a repülésről, és élőben közvetíti a földre."
+    },
+    "receiver": {
+      "name": "Rádióvevő",
+      "desc": "BETAFPV SuperX Mono ExpressLRS vevő 868 MHz-en. A földi állomás parancsai ezen érkeznek, a MAVLink telemetria ezen megy vissza a QGroundControlba."
+    },
+    "gps": {
+      "name": "GPS",
+      "desc": "MicoAir MG-A01 u-blox GNSS modul, a tetejébe préselve, ahol rálát az égre. Ez vezeti a drónt a leszállási zónába."
+    },
+    "fc": {
+      "name": "Repülésvezérlő",
+      "desc": "ArduPilotot futtató MicoAir743-AIO, STM32H743 processzorral, IMU-val, barométerrel és beépített 35 A-es ESC-vel. Stabilan tartja és kormányozza a drónt."
+    },
+    "vtx": {
+      "name": "Videóadó",
+      "desc": "A Walksnail Avatar adó, ugyanazon a négy csavaron, mint a repülésvezérlő. Ez küldi le a kamera képét a földre."
+    }
+  },
   "teamTitle": "A csapatunk",
   "teamDesc": "A Szegedi Radnóti Miklós Kísérleti Gimnázium tanulói vagyunk.",
   "teamMember1": "Miszori Gergő",
