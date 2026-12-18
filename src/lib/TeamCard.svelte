@@ -17,7 +17,7 @@
 >
   <div class="card member">
     <DotPattern
-      class="[mask-image:radial-gradient(220px_circle_at_25%_50%,white,transparent)] opacity-40"
+      class="dots [mask-image:radial-gradient(220px_circle_at_25%_50%,white,transparent)] opacity-40"
     />
     <div class="avatar" data-atropos-offset="3" role="img" aria-label={name}>
       {#if src}
@@ -102,5 +102,20 @@
     margin: 0;
     font-size: 14px;
     line-height: 1.45;
+  }
+
+  /* phones: the drawing above the name, all centred */
+  @media (max-width: 639px) {
+    .member {
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px 12px;
+      text-align: center;
+    }
+
+    .member :global(.dots) {
+      mask-image: radial-gradient(150px circle at 50% 40%, white, transparent);
+    }
   }
 </style>

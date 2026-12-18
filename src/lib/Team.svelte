@@ -65,6 +65,13 @@
     min-width: 0;
   }
 
+  /* phones: two centred cards a row */
+  @media (min-width: 340px) and (max-width: 639px) {
+    .grid > li {
+      flex-basis: calc((100% - clamp(12px, 2vw, 24px)) / 2);
+    }
+  }
+
   @media (min-width: 640px) {
     .grid > li {
       flex-basis: calc((100% - clamp(12px, 2vw, 24px)) / 2);
