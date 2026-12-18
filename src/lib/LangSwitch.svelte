@@ -38,10 +38,8 @@
     padding: 0 16px 0 18px;
     border-radius: var(--radius-lg);
     color: var(--font-color);
-    background: rgba(3, 12, 33, 0.35);
-    border: 1px solid var(--card-border);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: transparent;
+    border: 1px solid transparent;
     transition:
       color 0.3s,
       border-color 0.3s,

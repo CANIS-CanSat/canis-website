@@ -63,10 +63,6 @@
     padding: 4px;
     list-style: none;
     border-radius: var(--radius-lg);
-    background: rgba(3, 12, 33, 0.35);
-    border: 1px solid var(--card-border);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
   }
 
   .pill {
