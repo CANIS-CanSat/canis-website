@@ -206,7 +206,7 @@ function measure(model, config) {
 // ---------- stage ----------
 export async function createStage(
   canvas,
-  { url, config, interactive = false, onChange }
+  { url, config, interactive = false, assembled = false, onChange }
 ) {
   const view = config.view;
   const renderer = new WebGLRenderer({
@@ -435,8 +435,9 @@ export async function createStage(
   resize();
 
   if (interactive) {
-    t = target = 1;
-    applyExplode(model, config, 1);
+    // the viewer opens taken apart, or put together to come apart in view
+    t = target = assembled ? 0 : 1;
+    applyExplode(model, config, t);
     controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;

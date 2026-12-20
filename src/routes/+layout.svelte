@@ -1,51 +1,52 @@
 <script>
   import '../app.css';
-  import Nav from '$lib/Nav.svelte';
-  import { Modals, closeModal } from 'svelte-modals';
-  import { fade } from 'svelte/transition';
-  import { locale } from '$lib/translations';
-  import { setup, getCookie, setCookie } from '$lib/utils';
+  import Nav from '#lib/Nav.svelte';
+  import { setLocale, t } from '#lib/i18n.svelte.js';
+  import { savedLocale, preferredLocale } from '#lib/utils.js';
   import { onMount } from 'svelte';
 
+  let { children } = $props();
+
+  function skip(event) {
+    event.preventDefault();
+    document.getElementById('content')?.focus();
+  }
+
   onMount(() => {
-    setup();
-
-    let unsubscribe;
-    setTimeout(() => {
-      unsubscribe = locale.subscribe((val) => {
-        setCookie('locale', val, 365);
-      });
-      // ↓ ne kerdezd, miert mukodik
-    }, 0);
-
-    const loc = getCookie('locale');
-    if (loc) {
-      locale.set(loc);
-    }
-
-    return () => unsubscribe();
+    // A language picked with the language button wins, otherwise the
+    // browser's.
+    setLocale(savedLocale() ?? preferredLocale());
+    // The site used to keep the language in a 'locale' cookie, set on every
+    // visit; it uses no cookies now, so clear that one.
+    document.cookie = 'locale=; max-age=0; path=/';
   });
 </script>
 
+<!-- for keyboard users: past the menu, straight to the page -->
+<a class="skip" href="#content" onclick={skip}>{t('skipToContent')}</a>
 <Nav />
-<Modals>
-  <div
-    transition:fade
-    on:click={closeModal}
-    slot="backdrop"
-    class="backdrop"
-    role="presentation"
-  />
-</Modals>
-<slot />
+{@render children()}
 
 <style>
-  .backdrop {
+  .skip {
     position: fixed;
-    inset: 0;
-    z-index: 999;
-    background: rgba(1, 4, 14, 0.8);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    top: 12px;
+    left: 12px;
+    z-index: 200;
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    color: var(--title-color);
+    background: var(--primary-bg);
+    border: 1px solid var(--accent-soft);
+    transform: translateY(-200%);
+  }
+
+  .skip:focus {
+    transform: none;
+  }
+
+  /* <main> takes focus from the skip link; it needs no ring of its own */
+  :global(main:focus) {
+    outline: none;
   }
 </style>

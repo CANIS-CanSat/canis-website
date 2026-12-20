@@ -1,7 +1,7 @@
 // Draws a card's outline on hover as two lines that start at the top centre
 // and run around both sides to meet at the bottom centre. The lines are SVG
 // strokes revealed with stroke-dashoffset (see .card-outline in app.css), which
-// animates the same way in every browser.
+// animates the same way in every browser. Use: {@attach outline}
 const NS = 'http://www.w3.org/2000/svg';
 
 export function outline(node) {
@@ -31,8 +31,15 @@ export function outline(node) {
       const path = sides[i];
       path.setAttribute('d', d);
       const length = Math.ceil(path.getTotalLength()) + 1;
+      if (path.style.getPropertyValue('--length') === `${length}px`) return;
+      // A new length (a new card, or one that resized) applies at once: with
+      // the hover transition on, the hidden line would slide to its new
+      // offset and show part of itself on the way.
+      path.style.transition = 'none';
       path.style.strokeDasharray = `${length} ${length}`;
       path.style.setProperty('--length', `${length}px`);
+      getComputedStyle(path).strokeDashoffset; // apply it before the transition returns
+      path.style.transition = '';
     });
   }
 
@@ -40,10 +47,8 @@ export function outline(node) {
   observer.observe(node);
   update();
 
-  return {
-    destroy() {
-      observer.disconnect();
-      svg.remove();
-    },
+  return () => {
+    observer.disconnect();
+    svg.remove();
   };
 }

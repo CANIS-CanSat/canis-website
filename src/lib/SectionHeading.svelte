@@ -1,16 +1,15 @@
 <script>
-  import { reveal } from '$lib/reveal';
+  import { reveal } from '#lib/reveal.js';
 
-  export let title;
-  export let lead = '';
+  let { title, lead = '', children } = $props();
 </script>
 
-<header class="heading" use:reveal>
+<header class="heading" {@attach reveal()}>
   <h2 class="section-title">{title}</h2>
   {#if lead}
     <p class="section-lead">{lead}</p>
   {/if}
-  <slot />
+  {@render children?.()}
 </header>
 
 <style>

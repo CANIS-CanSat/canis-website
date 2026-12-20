@@ -1,17 +1,13 @@
 <script>
-  import { outline } from '$lib/outline';
-  import DotPattern from '$lib/DotPattern.svelte';
+  import { outline } from '#lib/outline.js';
+  import DotPattern from '#lib/DotPattern.svelte';
 
-  export let icon;
-  export let title;
-  export let desc;
+  let { icon, title, desc } = $props();
 </script>
 
-<article class="card lift item" use:outline>
+<article class="card lift item" {@attach outline}>
   <div class="media" aria-hidden="true">
-    <DotPattern
-      class="[mask-image:radial-gradient(150px_circle_at_50%_50%,white,transparent)] opacity-40"
-    />
+    <DotPattern />
     <!-- line drawings in the style of the team's avatars -->
     {#if icon === 'logo'}
       <!-- the CANIS logo (static/assets/images/canis.svg), drawn in the same lines -->
@@ -70,6 +66,7 @@
   }
 
   .media {
+    --dots-mask: radial-gradient(150px circle at 50% 50%, white, transparent);
     position: relative;
     display: grid;
     place-items: center;

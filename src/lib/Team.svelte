@@ -1,47 +1,45 @@
 <script>
   import { onMount } from 'svelte';
-  import TeamCard from '$lib/TeamCard.svelte';
-  import { t } from '$lib/translations';
-  import { loadImages } from '$lib/utils';
-  import { reveal } from '$lib/reveal';
-  import SectionHeading from '$lib/SectionHeading.svelte';
-  import data from '$lib/lang/en/common.json';
+  import TeamCard from '#lib/TeamCard.svelte';
+  import { t } from '#lib/i18n.svelte.js';
+  import { reveal } from '#lib/reveal.js';
+  import SectionHeading from '#lib/SectionHeading.svelte';
 
-  // Count only keys like "teamMember3", not "teamMember3Desc"
-  const members = Object.keys(data)
-    .filter((key) => /^teamMember\d+$/.test(key))
-    .map((key) => Number(key.replace('teamMember', '')))
-    .sort((a, b) => a - b);
+  // In page order; the drawings are named after the old member numbers.
+  // Only the first two have a position: everyone did a bit of everything.
+  const members = [
+    { avatar: 'img1.svg', role: true },
+    { avatar: 'img2.svg', role: true },
+    { avatar: 'img4.svg' },
+    { avatar: 'img6.svg' },
+    { avatar: 'img5.svg' },
+    { avatar: 'img7.svg' },
+    { avatar: 'img3.svg' },
+  ].map((m, i) => ({ ...m, key: 'teamMember' + (i + 1) }));
 
-  const paths = [];
-  loadImages(paths, 'assets/images/TeamPictures');
-  let avatars = [];
+  let avatars = $state({});
 
   // The avatars are inlined so their strokes can take the accent colour.
-  onMount(async () => {
-    avatars = await Promise.all(
-      paths.map(async (path) => {
-        try {
-          const res = await fetch(path);
-          return res.ok ? await res.text() : null;
-        } catch {
-          return null;
-        }
-      })
-    );
+  onMount(() => {
+    for (const { avatar } of members) {
+      fetch('/assets/images/TeamPictures/' + avatar)
+        .then((res) => (res.ok ? res.text() : null))
+        .then((svg) => svg && (avatars = { ...avatars, [avatar]: svg }))
+        .catch(() => {});
+    }
   });
 </script>
 
 <div class="shell section-pad">
-  <SectionHeading title={$t('common.teamTitle')} lead={$t('common.teamDesc')} />
+  <SectionHeading title={t('teamTitle')} lead={t('teamDesc')} />
 
   <ul class="grid">
-    {#each members as number, i (number)}
-      <li use:reveal={{ delay: (i % 3) * 120 }}>
+    {#each members as member, i (member.key)}
+      <li {@attach reveal((i % 3) * 120)}>
         <TeamCard
-          src={avatars[number - 1]}
-          name={$t('common.teamMember' + number)}
-          desc={$t('common.teamMember' + number + 'Desc')}
+          src={avatars[member.avatar]}
+          name={t(member.key)}
+          desc={member.role ? t(member.key + 'Desc') : ''}
         />
       </li>
     {/each}

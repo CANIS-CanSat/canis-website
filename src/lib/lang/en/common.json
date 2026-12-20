@@ -1,4 +1,5 @@
 {
+  "skipToContent": "Skip to content",
   "lang": "en",
   "menuComp": "Competition",
   "menuTeam": "Team",
@@ -103,8 +104,12 @@
       "desc": "Holds the ESP32-CAM and is screwed to the electronics block."
     },
     "airtag": {
+      "name": "AirTag",
+      "desc": "An Apple AirTag, so the CanSat can be tracked down after landing."
+    },
+    "airtagHolder": {
       "name": "AirTag holder",
-      "desc": "Carries an AirTag, so the CanSat can be tracked down after landing."
+      "desc": "Holds the AirTag in a round pocket on the front of the electronics block."
     },
     "cover": {
       "name": "Bottom cover",
@@ -170,28 +175,41 @@
     }
   },
   "teamTitle": "About our team",
-  "teamDesc": "We are students from the Szegedi Radnóti Miklós Kísérleti Gimnázium.",
+  "teamDesc": "We are graduates of the Szegedi Radnóti Miklós Kísérleti Gimnázium. Our studies now span various fields, including engineering, physics, computer science and mathematics, at leading universities in Hungary, Germany and Switzerland.",
   "teamMember1": "Gergő Miszori",
-  "teamMember1Desc": "Team Leader & Software",
+  "teamMember1Desc": "Team Leader",
   "teamMember2": "Dániel Bővíz",
-  "teamMember2Desc": "3D Design & Hardware",
-  "teamMember3": "Márton Miszori",
-  "teamMember3Desc": "Design Supervisor",
-  "teamMember4": "Boldizsár Deák",
-  "teamMember4Desc": "Assembly Coordinator",
+  "teamMember2Desc": "Hardware Design",
+  "teamMember3": "Boldizsár Deák",
+  "teamMember4": "Dávid Tulkán",
   "teamMember5": "Patrik Bedő",
-  "teamMember5Desc": "Physics Specialist",
-  "teamMember6": "Dávid Tulkán",
-  "teamMember6Desc": "Media & Outreach",
-  "teamMember7": "Gergő Gosztolya",
-  "teamMember7Desc": "Ground Station & Website",
+  "teamMember6": "Gergő Gosztolya",
+  "teamMember7": "Márton Miszori",
   "galleryTitle": "Gallery",
   "reloadImages": "Shuffle photos",
   "galleryOpen": "Open photo",
+  "galleryNext": "Next photo",
+  "articlesTitle": "Articles",
+  "articlesLead": "What others have written about us.",
+  "articlesRead": "Read the article",
+  "articlesMore": "Show more articles",
+  "articlesSummaryNote": "Short summary",
+  "articlesInHu": "In Hungarian",
+  "articlesInEn": "In English",
+  "articleRadnoti2026": "Our school reports that CANIS made the national final again, among the ten best teams, after last year's flight on a BME Suborbitals rocket in Portugal. It introduces our 2026 CanSat, which opens up after leaving the rocket and flies itself to the landing site as a drone.",
+  "articleRadnotiAurora": "Our school on the BME Suborbitals special prize we won at the national final: as part of Project Aurora, our CanSat flies about 3 km high on a high-power rocket and carries out its mission on the way down.",
+  "articleSzeged365": "Szeged's local news on the results of the Szeged and Senta teams: CANIS earned the BME Suborbitals special prize, which sends our CanSat about 3 km high on a high-power rocket in Portugal.",
+  "articleSzte": "The University of Szeged on the 2025 final, where CANIS won the special prize of BME Suborbitals. Our team leader explains our air quality mission and how we analysed the data straight after landing.",
+  "articleDelmagyar": "The regional daily Délmagyar on the special prize the Radnóti students' CanSat won at the CanSat Hungary 2025 final.",
+  "articleSpacejunkie": "The official press release on the CanSat Hungary 2025 final: the ten finalist teams' can-sized satellites, their flights and the prizes, including our BME Suborbitals special prize.",
+  "articleTtik": "The University of Szeged's Faculty of Science and Informatics on how its lecturers prepared the finalist teams from Szeged and Senta, CANIS among them, for the national final.",
+  "articleRadnoti2025": "Our school announces that CANIS, a team from its class 11.M, made the CanSat Hungary 2025 national final as one of ten out of 84 teams, and introduces the competition, the team, its mentors and its supporters.",
   "close": "Close",
   "sponsorsTitle": "Sponsors",
   "nexum": "Mission Sponsor",
   "rmg": "Our alma mater",
   "uszeged": "Technological Sponsor",
-  "follow": "More information and content"
+  "follow": "More information and content",
+  "footerPrivacy": "Privacy",
+  "footerSecurity": "Security"
 }

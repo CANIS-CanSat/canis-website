@@ -1,9 +1,9 @@
 <script>
-  import { t } from '$lib/translations';
-  import { reveal } from '$lib/reveal';
-  import SectionHeading from '$lib/SectionHeading.svelte';
-  import CompetitionSlide from '$lib/CompetitionSlide.svelte';
-  import data from '$lib/lang/en/common.json';
+  import { t } from '#lib/i18n.svelte.js';
+  import { reveal } from '#lib/reveal.js';
+  import SectionHeading from '#lib/SectionHeading.svelte';
+  import CompetitionSlide from '#lib/CompetitionSlide.svelte';
+  import data from '#lib/lang/en/common.json';
 
   const count = Object.keys(data).filter((key) =>
     /^competitionDesc\d+$/.test(key)
@@ -15,15 +15,15 @@
 </script>
 
 <div class="shell section-pad">
-  <SectionHeading title={$t('common.competitionTitle')} />
+  <SectionHeading title={t('competitionTitle')} />
 
   <ul class="grid">
     {#each items as number, i}
-      <li use:reveal={{ delay: i * 140 }}>
+      <li {@attach reveal(i * 140)}>
         <CompetitionSlide
           icon={icons[i]}
-          title={$t('common.competitionTitle' + number)}
-          desc={$t('common.competitionDesc' + number)}
+          title={t('competitionTitle' + number)}
+          desc={t('competitionDesc' + number)}
         />
       </li>
     {/each}

@@ -1,16 +1,16 @@
 <script>
-  import { t } from '$lib/translations';
-  import { reveal } from '$lib/reveal';
-  import SectionHeading from '$lib/SectionHeading.svelte';
-  import ModelCard from '$lib/models/ModelCard.svelte';
-  import { MODELS } from '$lib/models/configs';
+  import { t } from '#lib/i18n.svelte.js';
+  import { reveal } from '#lib/reveal.js';
+  import SectionHeading from '#lib/SectionHeading.svelte';
+  import ModelCard from '#lib/models/ModelCard.svelte';
+  import { MODELS } from '#lib/models/configs.js';
 </script>
 
 <div class="shell section-pad">
-  <SectionHeading title={$t('common.satTitle')} lead={$t('common.satLead')} />
+  <SectionHeading title={t('satTitle')} lead={t('satLead')} />
   <ul class="models">
     {#each MODELS as config, i (config.id)}
-      <li use:reveal={{ delay: i * 120 }}>
+      <li {@attach reveal(i * 120)}>
         <ModelCard {config} />
       </li>
     {/each}

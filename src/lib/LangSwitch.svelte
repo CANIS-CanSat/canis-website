@@ -2,28 +2,34 @@
   import { fade } from 'svelte/transition';
   import { Icon } from 'svelte-icons-pack';
   import { LuLanguages } from 'svelte-icons-pack/lu';
-  import { locale, locales } from '$lib/translations';
+  import { i18n, locales, setLocale } from '#lib/i18n.svelte.js';
+  import { saveLocale } from '#lib/utils.js';
 
   const names = { en: 'English', hu: 'Magyar', de: 'Deutsch' };
 
-  function cycleLocale() {
-    const i = $locales.indexOf($locale);
-    locale.set($locales[(i + 1) % $locales.length]);
-  }
+  const next = $derived(
+    locales[(locales.indexOf(i18n.locale) + 1) % locales.length]
+  );
 
-  $: next = $locales[($locales.indexOf($locale) + 1) % $locales.length];
+  function cycleLocale() {
+    const chosen = next;
+    setLocale(chosen);
+    // remembered only when chosen here, so new visitors get their browser's language
+    saveLocale(chosen);
+  }
 </script>
 
 <button
   type="button"
   class="lang"
-  on:click={cycleLocale}
-  aria-label="Language: {names[$locale] ?? $locale}. Switch to {names[next] ??
-    next}"
+  onclick={cycleLocale}
+  aria-label="Language: {names[i18n.locale] ?? i18n.locale}. Switch to {names[
+    next
+  ] ?? next}"
 >
   <span class="code">
-    {#key $locale}
-      <span in:fade={{ duration: 250 }}>{$locale}</span>
+    {#key i18n.locale}
+      <span in:fade={{ duration: 250 }}>{i18n.locale}</span>
     {/key}
   </span>
   <Icon src={LuLanguages} size="18" />

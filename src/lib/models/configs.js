@@ -26,7 +26,8 @@ const PROPS = Object.fromEntries(
 // it drops and the upper body lifts
 const LOWER = [
   { at: [0.38, 0.5], spin: -45 }, // keep in step with TWIST below
-  { at: [0.5, 0.76], by: [0, -56, 0] },
+  // just far enough for the camera and receiver to lift out under the lock disk
+  { at: [0.5, 0.76], by: [0, -30, 0] },
 ];
 const UPPER = [{ at: [0.5, 0.78], by: [0, 82, 0] }];
 // the servo disk and the lock ring sit in the upper body like bayonets: they
@@ -57,7 +58,8 @@ export const MODELS = [
     name: 'model2025Name',
     url: 'models/cansat-2025.glb',
     // from the front-right, where the camera looks out of the lower body
-    view: { azimuth: 35, elevation: 14, fov: 26, margin: 1.12 },
+    // same angle as the DroneSat, so the two cards look alike
+    view: { azimuth: 35, elevation: 20, fov: 26, margin: 1.12 },
     moves: {
       'upper-body': [{ at: OPEN, by: [0, 100, 0] }],
       'lower-body': [{ at: OPEN, by: [0, -46, 0] }],
@@ -75,7 +77,8 @@ export const MODELS = [
       imu: [{ at: SPREAD, by: [0, 0, -26] }],
       rbf: [{ at: SPREAD, by: [0, 0, -26] }],
       buzzer: [{ at: SPREAD, by: [0, 0, -26] }],
-      battery: [{ at: DETAIL, by: [0, 0, -12] }],
+      // slides up out of its slot in the top of the frame, just far enough to see
+      battery: [{ at: DETAIL, by: [0, 20, 0] }],
       'osb-right': [{ at: SPREAD, by: [24, 0, 0] }],
       'osb-left': [{ at: SPREAD, by: [-24, 0, 0] }],
       // straight out of the frame first, then down a little
@@ -86,7 +89,8 @@ export const MODELS = [
       camera: [
         { at: [0.35, 0.7], by: [0, 0, 16] },
         { at: [0.7, 0.85], by: [0, -4, 0] },
-        { at: DETAIL, by: [0, 0, 12] },
+        // off the sloping face, along its normal
+        { at: DETAIL, by: [0, -3.8, 11.4] },
       ],
       'airtag-holder': [{ at: SPREAD, by: [0, 10, 16] }],
       airtag: [
@@ -111,7 +115,7 @@ export const MODELS = [
       battery: 'battery',
       camera: 'camera',
       'camera-block': 'cameraBlock',
-      'airtag-holder': 'airtag',
+      'airtag-holder': 'airtagHolder',
       airtag: 'airtag',
       cover: 'cover',
     },

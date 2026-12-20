@@ -2,59 +2,85 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- the CSP allows this script by its hash, which svelte.config.js computes from this file -->
     <script>
       document.documentElement.classList.add('js');
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- the font, served from this site (its @font-face rules are in app.css) -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Sono:wght@200..800&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/fonts/sono-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
-    <link rel="icon" href="/assets/images/canis.svg" />
-    <title>CANIS Team</title>
-    <!-- SEO Meta Tags -->
+    <title>CANIS Team – CanSat Hungary 2025 & 2026 finalist team</title>
     <meta
       name="description"
-      content="CANIS Team – CanSat Hungary 2025 & 2026 finalist team"
+      content="CANIS is a team from Szeged, Hungary, that builds CanSats: a sensor satellite in 2025 and a deployable drone, the DroneSat, in 2026. Finalists of CanSat Hungary 2025 and 2026."
     />
-    <meta name="keywords" content="CanSat, CANIS Team, CANIS, Space, STEM" />
-    <meta name="author" content="CANIS Team" />
-    <meta name="robots" content="index, follow" />
-    <meta name="language" content="English, Hungarian, German" />
-    <meta name="revisit-after" content="14 days" />
-    <meta name="distribution" content="global" />
-    <!-- Open Graph Meta Tags -->
+    <link rel="canonical" href="https://canis.miszori.dev/" />
+
+    <!-- Icons: the team logo in white on black -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Link previews: a small square card with the logo -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CANIS Team" />
+    <meta property="og:url" content="https://canis.miszori.dev/" />
     <meta
       property="og:title"
       content="CANIS Team – CanSat Hungary 2025 & 2026 finalist team"
     />
     <meta
       property="og:description"
-      content="CANIS is a high school team from Szeged, Hungary, building CanSats: a sensor satellite in 2025 and a deployable drone, the DroneSat, in 2026."
+      content="CANIS is a team from Szeged, Hungary, building CanSats: a sensor satellite in 2025 and a deployable drone, the DroneSat, in 2026."
     />
-    <meta property="og:image" content="/assets/images/canis.svg" />
-    <meta property="og:url" content="https://canis.miszori.dev" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="CANIS Team" />
+    <meta
+      property="og:image"
+      content="https://canis.miszori.dev/og-image.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="600" />
+    <meta property="og:image:height" content="600" />
+    <meta property="og:image:alt" content="The CANIS logo" />
     <meta property="og:locale" content="en_US" />
-    <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="CANIS Team – CanSat Hungary 2025 & 2026 finalist team"
-    />
-    <meta
-      name="twitter:description"
-      content="CANIS is a high school team from Szeged, Hungary, building CanSats: a sensor satellite in 2025 and a deployable drone, the DroneSat, in 2026."
-    />
-    <meta name="twitter:image" content="/assets/images/canis.svg" />
+    <meta property="og:locale:alternate" content="hu_HU" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:site" content="@CANISTeam" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "CANIS Team",
+        "alternateName": "CANIS",
+        "url": "https://canis.miszori.dev/",
+        "logo": "https://canis.miszori.dev/icon-512.png",
+        "description": "A CanSat team from Szeged, Hungary; finalist of CanSat Hungary 2025 and 2026.",
+        "sameAs": [
+          "https://www.youtube.com/@canisrmg",
+          "https://www.instagram.com/canisrmg/",
+          "https://github.com/CANIS-CanSat"
+        ]
+      }
+    </script>
     %sveltekit.head%
   </head>
   <body data-sveltekit-preload-data="hover">
     <div style="display: contents">%sveltekit.body%</div>
+    <!-- Cloudflare Web Analytics -->
+    <script
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "e9d92e3f5517448396d6a6a86eb3494c"}'
+    ></script>
+    <!-- End Cloudflare Web Analytics -->
   </body>
 </html>

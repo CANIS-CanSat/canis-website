@@ -1,12 +1,14 @@
 <script>
-  import { t } from '$lib/translations';
+  import { t } from '#lib/i18n.svelte.js';
   import { Icon } from 'svelte-icons-pack';
   import { LuShuffle } from 'svelte-icons-pack/lu';
+
+  let { onclick } = $props();
 </script>
 
-<button type="button" class="reload" on:click>
+<button type="button" class="reload" {onclick}>
   <span class="icon"><Icon src={LuShuffle} size="18" /></span>
-  <span>{$t('common.reloadImages')}</span>
+  <span>{t('reloadImages')}</span>
 </button>
 
 <style>

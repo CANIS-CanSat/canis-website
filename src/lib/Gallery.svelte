@@ -1,33 +1,30 @@
 <script>
   import { onMount } from 'svelte';
-  import { openModal } from 'svelte-modals';
-  import { FrameGrid } from '@egjs/svelte-grid';
-  import Modal from '$lib/Modal.svelte';
-  import { t } from '$lib/translations';
-  import { loadImages } from '$lib/utils';
-  import { reveal } from '$lib/reveal';
-  import SectionHeading from '$lib/SectionHeading.svelte';
-  import ReloadButton from '$lib/ReloadButton.svelte';
+  import PhotoViewer from '#lib/PhotoViewer.svelte';
+  import { t } from '#lib/i18n.svelte.js';
+  import { listImages } from '#lib/utils.js';
+  import { thumbSrcset } from '#lib/thumbs.js';
+  import { reveal } from '#lib/reveal.js';
+  import SectionHeading from '#lib/SectionHeading.svelte';
+  import ReloadButton from '#lib/ReloadButton.svelte';
 
-  const images = [];
-  loadImages(images, 'assets/images/GalleryPictures');
-
-  const gap = 16;
-  const defaultDirection = 'end';
-  const rectSize = 0;
-  const useFrameFill = true;
+  const images = listImages('assets/images/GalleryPictures');
 
   // tune the collage: how many photos at most, and roughly how large a cell is
   const MAX_TILES = 8;
   const CELL_W = 250;
   const CELL_H = 250;
 
-  let rows = 2;
-  let cols = 2;
+  let rows = $state(2);
+  let cols = $state(2);
   let tiles = MAX_TILES;
-  let frame = null;
-  let shown = [];
-  let next = Math.floor(Math.random() * Math.max(1, images.length));
+  // the collage as CSS grid areas, one rectangle of cells per photo
+  let areas = $state(null);
+  let shown = $state([]);
+  // each tile's width in CSS pixels, so the browser picks a thumbnail that is
+  // sharp enough without loading a larger one
+  let sizes = $state([]);
+  const GAP = 16;
 
   function measure() {
     cols = Math.max(2, Math.floor(innerWidth / CELL_W));
@@ -35,16 +32,18 @@
     tiles = Math.min(MAX_TILES, rows * cols);
   }
 
+  // a random selection, every photo at most once
   function pickImages(count) {
-    const out = [];
-    for (let i = 0; i < count && images.length; i++) {
-      out.push(images[next % images.length]);
-      next++;
+    const pool = [...images];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
     }
-    return out;
+    return pool.slice(0, count);
   }
 
-  // Splits a rows x cols grid into `count` rectangles with sane aspect ratios.
+  // Splits a rows x cols grid into `count` rectangles with sane aspect ratios,
+  // returned as grid-template-areas ("t1 t1 t2" "t3 t4 t2").
   function generateGrid(n, m, count) {
     const grid = Array.from({ length: n }, () => Array(m).fill(0));
     const rects = [{ x1: 0, y1: 0, x2: n, y2: m }];
@@ -111,10 +110,16 @@
       return [rect];
     }
 
-    let guard = 0;
-    while (rects.length < count && guard++ < 200) {
+    const area = ({ x1, y1, x2, y2 }) => (x2 - x1) * (y2 - y1);
+    while (rects.length < count) {
       let i = rects.findIndex((r) => !ratioOk(r));
-      if (i === -1) i = Math.floor(Math.random() * rects.length);
+      if (i === -1) {
+        const splittable = rects.filter((r) => area(r) > 1);
+        if (!splittable.length) break;
+        i = rects.indexOf(
+          splittable[Math.floor(Math.random() * splittable.length)]
+        );
+      }
       rects.splice(i, 1, ...split(rects[i]));
     }
 
@@ -122,29 +127,42 @@
       for (let x = x1; x < x2; x++)
         for (let y = y1; y < y2; y++) grid[x][y] = i + 1;
     });
-    return grid;
+    return {
+      rects,
+      count: rects.length,
+      areas: grid
+        .map((row) => `"${row.map((i) => 't' + i).join(' ')}"`)
+        .join(' '),
+    };
   }
 
   function layout() {
     measure();
-    frame = generateGrid(rows, cols, tiles);
-    shown = pickImages(tiles);
+    const grid = generateGrid(rows, cols, tiles);
+    // x runs down the rows, y across the columns; a photo covers its tile, so
+    // a tall tile needs it as wide as the tile is high
+    const cell =
+      ((frameEl?.clientWidth || innerWidth) - (cols - 1) * GAP) / cols;
+    const span = (cells) => cells * cell + (cells - 1) * GAP;
+    sizes = grid.rects.map(({ x1, y1, x2, y2 }) =>
+      Math.ceil(Math.max(span(y2 - y1), span(x2 - x1)))
+    );
+    areas = grid.areas;
+    shown = pickImages(grid.count);
   }
 
   // start loading photos only when the gallery comes near the screen
-  let near = false;
-  let frameEl;
+  let near = $state(false);
+  let frameEl = $state();
 
   // photos that finished loading; until then a tile shows a shimmering placeholder
-  let loaded = {};
+  let loaded = $state({});
 
   function shuffle() {
     layout();
   }
 
-  function open(img) {
-    openModal(Modal, { img });
-  }
+  let viewer;
 
   onMount(() => {
     layout();
@@ -182,50 +200,49 @@
 </script>
 
 <div class="shell section-pad">
-  <SectionHeading title={$t('common.galleryTitle')}>
+  <SectionHeading title={t('galleryTitle')}>
     <div class="actions">
-      <ReloadButton on:click={shuffle} />
+      <ReloadButton onclick={shuffle} />
     </div>
   </SectionHeading>
 
-  <div class="frame" use:reveal bind:this={frameEl}>
-    {#if frame}
-      <FrameGrid
-        class="gallery"
-        {defaultDirection}
-        {gap}
-        {frame}
-        {rectSize}
-        {useFrameFill}
+  <div class="frame" {@attach reveal()} bind:this={frameEl}>
+    {#if areas}
+      <div
+        class="collage"
+        style:--cols={cols}
+        style:--rows={rows}
+        style:grid-template-areas={areas}
       >
         {#key shown}
-          {#each shown as img}
+          {#each shown as img, i (img)}
             <button
-              class="tile"
-              class:loading={!loaded[img]}
+              class={['tile', { loading: !loaded[img] }]}
+              style:grid-area="t{i + 1}"
               type="button"
-              aria-label={$t('common.galleryOpen')}
-              on:click={() => open(img)}
+              aria-label={t('galleryOpen')}
+              onclick={() => viewer.open(img)}
             >
               {#if near}
-                <!-- data-grid-skip: tile sizes come from the layout, so the grid need not wait for photos -->
                 <img
-                  class="photo"
-                  class:loaded={loaded[img]}
+                  class={['photo', { loaded: loaded[img] }]}
                   src={img}
+                  srcset={thumbSrcset(img)}
+                  sizes="{sizes[i]}px"
                   alt=""
                   decoding="async"
-                  data-grid-skip="true"
-                  on:load={() => (loaded[img] = true)}
+                  onload={() => (loaded[img] = true)}
                 />
               {/if}
             </button>
           {/each}
         {/key}
-      </FrameGrid>
+      </div>
     {/if}
   </div>
 </div>
+
+<PhotoViewer bind:this={viewer} {images} />
 
 <style>
   .actions {
@@ -234,8 +251,20 @@
     margin-top: 20px;
   }
 
-  .frame :global(.gallery) {
-    width: 100%;
+  /* square cells, as wide as a column: (width - gaps) / columns */
+  .frame {
+    container-type: inline-size;
+  }
+
+  .collage {
+    --gap: 16px; /* GAP in the script */
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    grid-template-rows: repeat(
+      var(--rows),
+      calc((100cqi - (var(--cols) - 1) * var(--gap)) / var(--cols))
+    );
   }
 
   .tile {

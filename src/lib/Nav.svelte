@@ -1,6 +1,6 @@
 <script>
-  import Menu from '$lib/Menu.svelte';
-  import LangSwitch from '$lib/LangSwitch.svelte';
+  import Menu from '#lib/Menu.svelte';
+  import LangSwitch from '#lib/LangSwitch.svelte';
 </script>
 
 <header>

@@ -1,38 +1,32 @@
 <script>
-  import { cn } from '$lib/utils';
-  export let width = 16;
-  export let height = 16;
-  export let x = 0;
-  export let y = 0;
-  export let cx = 1;
-  export let cy = 1;
-  export let cr = 1;
-  export let fillColor = 'rgb(163 163 163 / 0.8)';
-
-  let className = '';
-  export { className as class };
+  // A dotted background, faded out by the mask the parent sets in --dots-mask.
   // crypto.randomUUID needs a secure context (fails on http://<LAN IP> while testing)
-  let id = 'dots-' + Math.random().toString(36).slice(2, 10);
+  const id = 'dots-' + Math.random().toString(36).slice(2, 10);
 </script>
 
-<svg
-  aria-hidden="true"
-  class={cn('pointer-events-none absolute inset-0 h-full w-full ', className)}
-  {...$$restProps}
-  fill={fillColor}
->
+<svg class="dots" aria-hidden="true" fill="rgb(163 163 163 / 0.8)">
   <defs>
     <pattern
       {id}
-      {width}
-      {height}
+      width="16"
+      height="16"
       patternUnits="userSpaceOnUse"
       patternContentUnits="userSpaceOnUse"
-      {x}
-      {y}
     >
-      <circle id="pattern-circle" {cx} {cy} r={cr} />
+      <circle cx="1" cy="1" r="1" />
     </pattern>
   </defs>
-  <rect width="100%" height="100%" stroke-width={0} fill={`url(#${id})`} />
+  <rect width="100%" height="100%" fill="url(#{id})" />
 </svg>
+
+<style>
+  .dots {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.4;
+    mask-image: var(--dots-mask, none);
+  }
+</style>

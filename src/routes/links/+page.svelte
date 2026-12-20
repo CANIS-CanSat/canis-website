@@ -1,5 +1,5 @@
 <script>
-  import Links from '$lib/Links.svelte';
+  import Links from '#lib/Links.svelte';
 </script>
 
 <Links />

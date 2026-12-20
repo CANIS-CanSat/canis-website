@@ -1,5 +1,5 @@
-// use:reveal — fades and lifts an element in when it scrolls into view.
-// Optional parameter: { delay: ms } to stagger items in a group.
+// {@attach reveal()} fades and lifts an element in when it scrolls into view;
+// reveal(ms) delays it, to stagger the items of a group.
 let observer;
 
 function getObserver() {
@@ -19,16 +19,11 @@ function getObserver() {
   return observer;
 }
 
-export function reveal(node, { delay = 0 } = {}) {
-  node.classList.add('reveal');
-  node.style.setProperty('--reveal-delay', `${delay}ms`);
-  getObserver().observe(node);
-  return {
-    update({ delay = 0 } = {}) {
-      node.style.setProperty('--reveal-delay', `${delay}ms`);
-    },
-    destroy() {
-      observer?.unobserve(node);
-    },
+export function reveal(delay = 0) {
+  return (node) => {
+    node.classList.add('reveal');
+    node.style.setProperty('--reveal-delay', `${delay}ms`);
+    getObserver().observe(node);
+    return () => observer?.unobserve(node);
   };
 }

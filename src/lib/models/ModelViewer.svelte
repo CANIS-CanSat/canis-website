@@ -3,37 +3,49 @@
   import { fade } from 'svelte/transition';
   import { Icon } from 'svelte-icons-pack';
   import { LuX } from 'svelte-icons-pack/lu';
-  import { t } from '$lib/translations';
+  import { t } from '#lib/i18n.svelte.js';
 
-  export let config;
-  export let onClose = () => {};
+  // assembled: open put together and come apart in view (touch screens, the keyboard)
+  let { config, assembled = false, onClose = () => {} } = $props();
 
   // Render at the end of <body>, out of the page's stacking and transforms.
   function portal(node) {
     document.body.appendChild(node);
-    return { destroy: () => node.remove() };
+    return () => node.remove();
   }
 
   const LABEL_W = 300;
   const GAP = 56;
 
-  let canvas;
-  let wrap;
+  let canvas = $state();
+  let wrap = $state();
   let stage = null;
-  let status = 'loading';
-  let exploded = true;
-  let touch = false;
-  let W = 0;
-  let H = 0;
+  let status = $state('loading');
+  let exploded = $state(true);
+
+  // The controls hint shows only if nobody has touched the model three
+  // seconds after it appears, and goes as soon as someone does.
+  const HINT_DELAY = 3000;
+  let hint = $state(false);
+  let interacted = false;
+  let hintTimer = 0;
+  function interact() {
+    interacted = true;
+    hint = false;
+    clearTimeout(hintTimer);
+  }
+  let touch = $state(false);
+  let W = $state(0);
+  let H = $state(0);
 
   // the selected part and the point on it the label points at
-  let selected = null;
-  let dot = null;
-  let labelEl;
-  let labelH = 0;
+  let selected = $state(null);
+  let dot = $state(null);
+  let labelEl = $state();
+  let labelH = $state(0);
 
-  $: textKey = selected ? config.labels[selected.id] : null;
-  $: group = config.year === 2025 ? 'parts2025' : 'parts2026';
+  let textKey = $derived(selected ? config.labels[selected.id] : null);
+  let group = $derived(config.year === 2025 ? 'parts2025' : 'parts2026');
 
   function updateCallout() {
     if (!selected || !stage) {
@@ -74,11 +86,14 @@
           url: config.url,
           config,
           interactive: true,
+          assembled,
           onChange: updateCallout,
         });
         if (disposed) return s.dispose();
         stage = s;
         status = 'ready';
+        if (assembled) stage.explode(true);
+        hintTimer = setTimeout(() => (hint = !interacted), HINT_DELAY);
       } catch (error) {
         console.error(error);
         status = 'error';
@@ -91,6 +106,7 @@
       document.documentElement.style.overflow = overflow;
       document.removeEventListener('keydown', onKey);
       cancelAnimationFrame(pickFrame);
+      clearTimeout(hintTimer);
     };
   });
 
@@ -119,6 +135,7 @@
   }
 
   function pointerDown(event) {
+    interact();
     down = { x: event.clientX, y: event.clientY };
     moved = false;
     if (event.pointerType === 'mouse') select(null);
@@ -139,62 +156,72 @@
   }
 
   function toggle() {
+    interact();
     exploded = !exploded;
     select(null);
     stage?.explode(exploded);
   }
 
   // ---- callout geometry ----
-  $: narrow = W < 720;
-  $: right = dot ? dot.x < W / 2 : true;
-  $: labelX = dot
-    ? right
-      ? Math.min(W - LABEL_W - 16, dot.x + GAP + 40)
-      : Math.max(16, dot.x - GAP - 40 - LABEL_W)
-    : 0;
-  $: labelY = dot ? Math.max(88, Math.min(H - labelH - 96, dot.y - 46)) : 0;
-  $: elbowX = dot ? (right ? labelX - 16 : labelX + LABEL_W + 16) : 0;
-  $: anchorY = labelY + 22;
-  $: sheetTop = H - labelH - 124;
-  $: path = !dot
-    ? ''
-    : narrow
-      ? `M ${dot.x} ${dot.y} L ${dot.x} ${sheetTop}`
-      : `M ${dot.x} ${dot.y} L ${elbowX} ${anchorY} L ${right ? labelX : labelX + LABEL_W} ${anchorY}`;
+  let narrow = $derived(W < 720);
+  let right = $derived(dot ? dot.x < W / 2 : true);
+  let labelX = $derived(
+    dot
+      ? right
+        ? Math.min(W - LABEL_W - 16, dot.x + GAP + 40)
+        : Math.max(16, dot.x - GAP - 40 - LABEL_W)
+      : 0
+  );
+  let labelY = $derived(
+    dot ? Math.max(88, Math.min(H - labelH - 96, dot.y - 46)) : 0
+  );
+  let elbowX = $derived(
+    dot ? (right ? labelX - 16 : labelX + LABEL_W + 16) : 0
+  );
+  let anchorY = $derived(labelY + 22);
+  let sheetTop = $derived(H - labelH - 124);
+  let path = $derived(
+    !dot
+      ? ''
+      : narrow
+        ? `M ${dot.x} ${dot.y} L ${dot.x} ${sheetTop}`
+        : `M ${dot.x} ${dot.y} L ${elbowX} ${anchorY} L ${right ? labelX : labelX + LABEL_W} ${anchorY}`
+  );
 </script>
 
-<div use:portal>
+<div {@attach portal}>
   <div
     class="viewer"
     role="dialog"
     aria-modal="true"
-    aria-label="{config.year} {$t(`common.${config.name}`)}"
+    aria-label="{config.year} {t(config.name)}"
     bind:this={wrap}
     bind:clientWidth={W}
     bind:clientHeight={H}
     transition:fade|global={{ duration: 250 }}
   >
     <canvas
+      class={{ ready: status === 'ready' }}
       bind:this={canvas}
-      class:ready={status === 'ready'}
-      on:pointermove={pointerMove}
-      on:pointerdown={pointerDown}
-      on:pointerup={pointerUp}
-      on:pointerleave={pointerLeave}
-    />
+      onpointermove={pointerMove}
+      onpointerdown={pointerDown}
+      onpointerup={pointerUp}
+      onpointerleave={pointerLeave}
+      onwheel={interact}
+    ></canvas>
 
     {#if status === 'loading'}
-      <div class="loading" aria-hidden="true" />
+      <div class="loading" aria-hidden="true"></div>
     {:else if status === 'error'}
-      <p class="error">{$t('common.satUnavailable')}</p>
+      <p class="error">{t('satUnavailable')}</p>
     {/if}
 
     <header class="top">
       <div class="title">
         <span class="year">{config.year}</span>
-        <span class="name">{$t(`common.${config.name}`)}</span>
+        <span class="name">{t(config.name)}</span>
       </div>
-      <button class="close" on:click={onClose} aria-label={$t('common.close')}>
+      <button class="close" onclick={onClose} aria-label={t('close')}>
         <Icon src={LuX} size="22" />
       </button>
     </header>
@@ -210,28 +237,26 @@
     {#if textKey}
       {#key textKey}
         <div
-          class="callout"
-          class:sheet={narrow}
-          class:hidden={!dot}
+          class={['callout', { sheet: narrow, hidden: !dot }]}
           bind:this={labelEl}
           style={narrow
             ? ''
             : `left:${labelX}px;top:${labelY}px;width:${LABEL_W}px`}
           in:fade={{ duration: 180 }}
         >
-          <h3>{$t(`common.${group}.${textKey}.name`)}</h3>
-          <p>{$t(`common.${group}.${textKey}.desc`)}</p>
+          <h3>{t(`${group}.${textKey}.name`)}</h3>
+          <p>{t(`${group}.${textKey}.desc`)}</p>
         </div>
       {/key}
     {/if}
 
     <footer class="bottom">
-      <button class="toggle" on:click={toggle} disabled={status !== 'ready'}>
-        {exploded ? $t('common.modelAssemble') : $t('common.modelExplode')}
-      </button>
-      <p class="hint">
-        {touch ? $t('common.modelHintTouch') : $t('common.modelHintMouse')}
+      <p class={['hint', { shown: hint }]} aria-hidden={!hint}>
+        {touch ? t('modelHintTouch') : t('modelHintMouse')}
       </p>
+      <button class="toggle" onclick={toggle} disabled={status !== 'ready'}>
+        {exploded ? t('modelAssemble') : t('modelExplode')}
+      </button>
     </footer>
   </div>
 </div>
@@ -378,6 +403,7 @@
   }
 
   .callout.hidden {
+    display: none;
     opacity: 0;
   }
 
@@ -430,6 +456,12 @@
     margin: 0;
     font-size: 12px;
     text-align: center;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .hint.shown {
     opacity: 0.8;
+    transition: opacity 1.2s;
   }
 </style>

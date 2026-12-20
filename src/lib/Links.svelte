@@ -1,16 +1,16 @@
 <script>
   import { Icon } from 'svelte-icons-pack';
   import { LuArrowUpRight } from 'svelte-icons-pack/lu';
-  import { t } from '$lib/translations';
-  import { socialLinks } from '$lib/utils';
-  import SatPictures from '$lib/SatPictures.svelte';
+  import { t } from '#lib/i18n.svelte.js';
+  import { socialLinks } from '#lib/utils.js';
+  import SatPictures from '#lib/SatPictures.svelte';
 </script>
 
-<main class="page">
+<main class="page" id="content" tabindex="-1">
   <div class="card panel">
     <div class="logo"><SatPictures /></div>
     <h1>CANIS</h1>
-    <p class="subtitle">{$t('common.mainSubtitle')}</p>
+    <p class="subtitle">{t('mainSubtitle')}</p>
 
     <ul>
       {#each socialLinks as link}
@@ -24,7 +24,7 @@
       {/each}
       <li>
         <a href="/" class="home">
-          <span>{$t('common.linksWebsite')}</span>
+          <span>{t('linksWebsite')}</span>
           <span class="arrow"><Icon src={LuArrowUpRight} size="18" /></span>
         </a>
       </li>

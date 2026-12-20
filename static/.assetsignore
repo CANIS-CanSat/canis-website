@@ -1,0 +1,2 @@
+# Files in build/ that Cloudflare must not serve (gitignore syntax)
+.DS_Store

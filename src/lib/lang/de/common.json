@@ -1,4 +1,5 @@
 {
+  "skipToContent": "Zum Inhalt springen",
   "lang": "de",
   "menuComp": "Wettbewerb",
   "menuTeam": "Team",
@@ -103,8 +104,12 @@
       "desc": "Hält die ESP32-CAM und ist mit dem Elektronikblock verschraubt."
     },
     "airtag": {
+      "name": "AirTag",
+      "desc": "Ein Apple AirTag, damit der CanSat nach der Landung gefunden werden kann."
+    },
+    "airtagHolder": {
       "name": "AirTag-Halter",
-      "desc": "Trägt einen AirTag, damit der CanSat nach der Landung gefunden werden kann."
+      "desc": "Hält den AirTag in einer runden Mulde vorn am Elektronikblock."
     },
     "cover": {
       "name": "Bodendeckel",
@@ -170,28 +175,41 @@
     }
   },
   "teamTitle": "Über unser Team",
-  "teamDesc": "Wir sind Schüler des Szegedi Radnóti Miklós Kísérleti Gimnázium.",
+  "teamDesc": "Wir sind Absolventen des Szegedi Radnóti Miklós Kísérleti Gimnázium. Heute studieren wir in verschiedenen Fachrichtungen, darunter Ingenieurwesen, Physik, Informatik und Mathematik, an führenden Universitäten in Ungarn, Deutschland und der Schweiz.",
   "teamMember1": "Gergő Miszori",
-  "teamMember1Desc": "Teamleiter & Software",
+  "teamMember1Desc": "Teamleiter",
   "teamMember2": "Dániel Bővíz",
-  "teamMember2Desc": "3D-Design & Hardware",
-  "teamMember3": "Márton Miszori",
-  "teamMember3Desc": "Design-Supervisor",
-  "teamMember4": "Boldizsár Deák",
-  "teamMember4Desc": "Bau-Koordinator",
+  "teamMember2Desc": "Hardware-Design",
+  "teamMember3": "Boldizsár Deák",
+  "teamMember4": "Dávid Tulkán",
   "teamMember5": "Patrik Bedő",
-  "teamMember5Desc": "Physik-Spezialist",
-  "teamMember6": "Dávid Tulkán",
-  "teamMember6Desc": "Medien & Öffentlichkeitsarbeit",
-  "teamMember7": "Gergő Gosztolya",
-  "teamMember7Desc": "Bodenstation & Website",
+  "teamMember6": "Gergő Gosztolya",
+  "teamMember7": "Márton Miszori",
   "galleryTitle": "Galerie",
   "reloadImages": "Fotos mischen",
   "galleryOpen": "Foto öffnen",
+  "galleryNext": "Nächstes Foto",
+  "articlesTitle": "Artikel",
+  "articlesLead": "Was andere über uns geschrieben haben.",
+  "articlesRead": "Artikel lesen",
+  "articlesMore": "Weitere Artikel",
+  "articlesSummaryNote": "Kurze Zusammenfassung",
+  "articlesInHu": "Auf Ungarisch",
+  "articlesInEn": "Auf Englisch",
+  "articleRadnoti2026": "Unsere Schule berichtet, dass CANIS nach dem Flug auf einer Rakete von BME Suborbitals in Portugal im letzten Jahr erneut ins Landesfinale kam, unter die zehn besten Teams. Sie stellt unseren CanSat 2026 vor, der sich nach dem Ausstoß aus der Rakete öffnet und als Drohne selbst zum Landeplatz fliegt.",
+  "articleRadnotiAurora": "Unsere Schule über den Sonderpreis von BME Suborbitals, den wir im Landesfinale gewonnen haben: Im Rahmen von Project Aurora fliegt unser CanSat an Bord einer Hochleistungsrakete auf etwa 3 km Höhe und erfüllt seine Mission beim Abstieg.",
+  "articleSzeged365": "Szegeds Lokalnachrichten über die Ergebnisse der Teams aus Szeged und Senta: CANIS erhielt den Sonderpreis von BME Suborbitals, mit dem unser CanSat in Portugal auf einer Hochleistungsrakete etwa 3 km hoch fliegt.",
+  "articleSzte": "Die Universität Szeged über das Finale 2025, in dem CANIS den Sonderpreis von BME Suborbitals gewann. Unser Teamleiter erklärt unsere Luftqualitätsmission und wie wir die Daten gleich nach der Landung ausgewertet haben.",
+  "articleDelmagyar": "Die Regionalzeitung Délmagyar über den Sonderpreis, den der CanSat der Radnóti-Schüler im Finale von CanSat Hungary 2025 gewann.",
+  "articleSpacejunkie": "Die offizielle Pressemitteilung zum Finale von CanSat Hungary 2025: die dosengroßen Satelliten der zehn Finalteams, ihre Flüge und die Preise, darunter unser Sonderpreis von BME Suborbitals.",
+  "articleTtik": "Die Fakultät für Naturwissenschaften und Informatik der Universität Szeged darüber, wie ihre Dozenten die Finalteams aus Szeged und Senta, darunter CANIS, auf das Landesfinale vorbereitet haben.",
+  "articleRadnoti2025": "Unsere Schule verkündet, dass CANIS, ein Team aus ihrer Klasse 11.M, als eines von zehn unter 84 Teams ins Landesfinale von CanSat Hungary 2025 kam, und stellt den Wettbewerb, das Team, seine Mentoren und Unterstützer vor.",
   "close": "Schließen",
   "sponsorsTitle": "Sponsoren",
   "nexum": "Missionssponsor",
   "rmg": "Unsere Alma Mater",
   "uszeged": "Technologischer Sponsor",
-  "follow": "Weitere Informationen und Inhalte"
+  "follow": "Weitere Informationen und Inhalte",
+  "footerPrivacy": "Datenschutz",
+  "footerSecurity": "Sicherheit"
 }

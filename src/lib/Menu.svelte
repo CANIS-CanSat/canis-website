@@ -1,19 +1,19 @@
 <script>
-  import * as animateScroll from 'svelte-scrollto';
-  import { t } from '$lib/translations';
+  import { scrollToId } from '#lib/scroll.js';
+  import { t } from '#lib/i18n.svelte.js';
 
   const items = [
     { key: 'menuComp', id: 'competition' },
-    { key: 'menuMission', id: 'mission' },
     { key: 'menuSat', id: 'cansat' },
+    { key: 'menuMission', id: 'mission' },
     { key: 'menuTeam', id: 'team' },
   ];
 
   // a highlight pill slides under the hovered item
-  let left = 0;
-  let width = 0;
-  let visible = false;
-  let instant = false;
+  let left = $state(0);
+  let width = $state(0);
+  let visible = $state(false);
+  let instant = $state(false);
 
   function track(event) {
     const el = event.currentTarget;
@@ -28,28 +28,26 @@
   function go(event, id) {
     if (location.pathname !== '/') return; // the link takes us to the home page
     event.preventDefault();
-    animateScroll.scrollTo({ element: '#' + id, duration: 1000 });
+    scrollToId(id, 1000);
   }
 </script>
 
-<ul on:mouseleave={() => (visible = false)}>
+<ul onmouseleave={() => (visible = false)}>
   <li
-    class="pill"
-    class:visible
-    class:instant
+    class={['pill', { visible, instant }]}
     style="transform: translateX({left}px); width: {width}px"
     aria-hidden="true"
-  />
+  ></li>
   {#each items as item}
     <li>
       <a
         href="/#{item.id}"
-        on:mouseenter={track}
-        on:focus={track}
-        on:blur={() => (visible = false)}
-        on:click={(e) => go(e, item.id)}
+        onmouseenter={track}
+        onfocus={track}
+        onblur={() => (visible = false)}
+        onclick={(e) => go(e, item.id)}
       >
-        {$t('common.' + item.key)}
+        {t(item.key)}
       </a>
     </li>
   {/each}

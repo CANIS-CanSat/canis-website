@@ -1,47 +1,44 @@
 <script>
   import { onMount } from 'svelte';
   import { Icon } from 'svelte-icons-pack';
-  import { t } from '$lib/translations';
-  import { socialLinks } from '$lib/utils';
-  import { reveal } from '$lib/reveal';
+  import { t } from '#lib/i18n.svelte.js';
+  import { socialLinks } from '#lib/utils.js';
+  import { reveal } from '#lib/reveal.js';
 
-  // The pill morphs into the social links: on hover (mouse), on tap (touch)
-  // and on keyboard focus.
-  let open = false;
-  let root;
-  let canHover = true;
+  // The pill morphs into the social links: on hover (mouse) and on keyboard
+  // focus. A tap on a touch screen opens it for good (until the page reloads).
+  let open = $state(false);
+  let root = $state();
+  let canHover = $state(true);
 
   onMount(() => {
     canHover = matchMedia('(hover: hover)').matches;
-    const onDown = (event) => {
-      if (open && !root.contains(event.target)) open = false;
-    };
-    document.addEventListener('pointerdown', onDown);
-    return () => document.removeEventListener('pointerdown', onDown);
   });
 </script>
 
-<div class="wrap" use:reveal>
+<div class="wrap" {@attach reveal()}>
   <div
     bind:this={root}
-    class="morph"
-    class:open
+    class={['morph', { open }]}
     role="group"
-    on:mouseenter={() => canHover && (open = true)}
-    on:mouseleave={() => canHover && (open = false)}
-    on:focusin={() => (open = true)}
-    on:focusout={(e) =>
+    onmouseenter={() => canHover && (open = true)}
+    onmouseleave={() => canHover && (open = false)}
+    onfocusin={() => (open = true)}
+    onfocusout={(e) =>
       // relatedTarget is null when the hidden pill drops focus: stay open then
-      e.relatedTarget && !root.contains(e.relatedTarget) && (open = false)}
+      canHover &&
+      e.relatedTarget &&
+      !root.contains(e.relatedTarget) &&
+      (open = false)}
   >
     <button
       type="button"
       class="pill"
       aria-expanded={open}
       tabindex={open ? -1 : 0}
-      on:click={() => (open = true)}
+      onclick={() => (open = true)}
     >
-      {$t('common.follow')}
+      {t('follow')}
     </button>
 
     <ul class="links" aria-hidden={!open}>
@@ -71,7 +68,8 @@
   }
 
   .morph {
-    --w: min(400px, 100%);
+    /* wide enough for the longest (German) label on one line */
+    --w: min(460px, 100%);
     --h: 64px;
     position: relative;
     width: var(--w);
@@ -106,10 +104,11 @@
     inset: 0;
     display: grid;
     place-items: center;
-    padding: 0 24px;
+    padding: 0 16px;
     border-radius: inherit;
     color: var(--title-color);
-    font-size: clamp(15px, 1.2vw, 17px);
+    font-size: clamp(12px, 3.7vw, 17px);
+    white-space: nowrap;
     letter-spacing: 0.02em;
     transition:
       opacity 0.3s,

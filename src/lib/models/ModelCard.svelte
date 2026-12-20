@@ -1,18 +1,17 @@
 <script>
   import { onMount } from 'svelte';
-  import { t } from '$lib/translations';
-  import { outline } from '$lib/outline';
+  import { t } from '#lib/i18n.svelte.js';
+  import { outline } from '#lib/outline.js';
   import ModelViewer from './ModelViewer.svelte';
 
-  export let config;
+  let { config } = $props();
 
-  let canvas;
+  let canvas = $state();
   let stage = null;
-  let status = 'idle'; // idle | loading | ready | error
-  let hoverable = false;
+  let status = $state('idle'); // idle | loading | ready | error
   let wantApart = false; // hovered before the model finished loading
   let opening = false;
-  let viewerOpen = false;
+  let viewerOpen = $state(false);
   let destroyed = false;
 
   async function init() {
@@ -35,7 +34,6 @@
   }
 
   onMount(() => {
-    hoverable = matchMedia('(hover: hover) and (pointer: fine)').matches;
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -75,63 +73,60 @@
     stage?.explode(false);
   }
 
-  // With a mouse the model is already coming apart, so open straight away.
-  // On touch screens and from the keyboard it comes apart first.
-  function explore(event) {
+  // With a mouse the model is already coming apart on the card, so the viewer
+  // opens taken apart. Otherwise (touch screens, the keyboard) it opens at
+  // once, put together, and comes apart in the viewer.
+  let openAssembled = $state(false);
+  function explore() {
     if (status === 'error' || opening) return;
     opening = true;
-    if (!stage || (hoverable && event?.type === 'click')) {
-      viewerOpen = true;
-      return;
-    }
-    stage.explode(true, { onDone: () => (viewerOpen = true) });
+    openAssembled = !(stage && wantApart);
+    viewerOpen = true;
   }
 
   function key(event) {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      explore(event);
+      explore();
     }
   }
 </script>
 
-<article
+<div
   class="card lift model"
-  use:outline
+  {@attach outline}
   role="button"
   tabindex="0"
-  aria-label="{$t('common.modelExplore')}: {config.year} {$t(
-    `common.${config.name}`
-  )}"
-  on:pointerenter={enter}
-  on:pointerleave={leave}
-  on:click={explore}
-  on:keydown={key}
+  aria-label="{t('modelExplore')}: {config.year} {t(config.name)}"
+  onpointerenter={enter}
+  onpointerleave={leave}
+  onclick={explore}
+  onkeydown={key}
 >
   <div class="stage">
-    <canvas bind:this={canvas} class:ready={status === 'ready'} />
+    <canvas class={{ ready: status === 'ready' }} bind:this={canvas}></canvas>
     {#if status !== 'ready' && status !== 'error'}
-      <div class="skeleton" aria-hidden="true" />
+      <div class="skeleton" aria-hidden="true"></div>
     {/if}
     {#if status === 'error'}
-      <p class="error">{$t('common.satUnavailable')}</p>
+      <p class="error">{t('satUnavailable')}</p>
     {/if}
   </div>
   <div class="meta">
     <div>
       <span class="year">{config.year}</span>
-      <h3 class="name">{$t(`common.${config.name}`)}</h3>
+      <h3 class="name">{t(`${config.name}`)}</h3>
     </div>
     {#if status !== 'error'}
       <span class="explore" aria-hidden="true">
-        {$t('common.modelExplore')}
+        {t('modelExplore')}
       </span>
     {/if}
   </div>
-</article>
+</div>
 
 {#if viewerOpen}
-  <ModelViewer {config} onClose={closed} />
+  <ModelViewer {config} assembled={openAssembled} onClose={closed} />
 {/if}
 
 <style>

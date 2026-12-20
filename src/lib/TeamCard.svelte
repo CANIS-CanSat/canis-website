@@ -1,9 +1,7 @@
 <script>
-  import DotPattern from '$lib/DotPattern.svelte';
+  import DotPattern from '#lib/DotPattern.svelte';
 
-  export let src = null;
-  export let name;
-  export let desc;
+  let { src = null, name, desc } = $props();
 </script>
 
 <atropos-component
@@ -16,20 +14,20 @@
   rotate-touch="false"
 >
   <div class="card member">
-    <DotPattern
-      class="dots [mask-image:radial-gradient(220px_circle_at_25%_50%,white,transparent)] opacity-40"
-    />
+    <DotPattern />
     <div class="avatar" data-atropos-offset="3" role="img" aria-label={name}>
       {#if src}
         {@html src}
       {:else}
         <!-- placeholder while the drawing loads, avoids layout shift -->
-        <div class="placeholder" />
+        <div class="placeholder"></div>
       {/if}
     </div>
     <div class="text" data-atropos-offset="1.5">
       <p class="name">{name}</p>
-      <p class="role">{desc}</p>
+      {#if desc}
+        <p class="role">{desc}</p>
+      {/if}
     </div>
   </div>
 </atropos-component>
@@ -41,6 +39,7 @@
   }
 
   .member {
+    --dots-mask: radial-gradient(220px circle at 25% 50%, white, transparent);
     display: flex;
     align-items: center;
     gap: clamp(14px, 2vw, 22px);
@@ -114,8 +113,8 @@
       text-align: center;
     }
 
-    .member :global(.dots) {
-      mask-image: radial-gradient(150px circle at 50% 40%, white, transparent);
+    .member {
+      --dots-mask: radial-gradient(150px circle at 50% 40%, white, transparent);
     }
   }
 </style>

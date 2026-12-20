@@ -1,8 +1,8 @@
 <script>
-  import { t } from '$lib/translations';
-  import { reveal } from '$lib/reveal';
-  import { outline } from '$lib/outline';
-  import SectionHeading from '$lib/SectionHeading.svelte';
+  import { t } from '#lib/i18n.svelte.js';
+  import { reveal } from '#lib/reveal.js';
+  import { outline } from '#lib/outline.js';
+  import SectionHeading from '#lib/SectionHeading.svelte';
   import { Icon } from 'svelte-icons-pack';
   import {
     LuThermometer,
@@ -33,12 +33,9 @@
 </script>
 
 <div class="shell section-pad">
-  <SectionHeading
-    title={$t('common.missionTitle')}
-    lead={$t('common.missionLead')}
-  />
+  <SectionHeading title={t('missionTitle')} lead={t('missionLead')} />
 
-  <div class="card lift primary" use:reveal use:outline>
+  <div class="card lift primary" {@attach reveal()} {@attach outline}>
     <img
       class="primary-img"
       src="/assets/images/MissionPictures/primary.jpg"
@@ -47,9 +44,9 @@
       decoding="async"
     />
     <div class="primary-text">
-      <p class="tag">{$t('common.missionPrimaryTag')}</p>
-      <h3 class="label">{$t('common.missionPrimaryTitle')}</h3>
-      <p class="primary-desc">{$t('common.missionPrimaryDesc')}</p>
+      <p class="tag">{t('missionPrimaryTag')}</p>
+      <h3 class="label">{t('missionPrimaryTitle')}</h3>
+      <p class="primary-desc">{t('missionPrimaryDesc')}</p>
     </div>
     <div class="primary-icons" aria-hidden="true">
       {#each primaryIcons as icon}
@@ -62,8 +59,8 @@
     {#each years as item, i}
       <article
         class="card lift year"
-        use:reveal={{ delay: i * 140 }}
-        use:outline
+        {@attach reveal(i * 140)}
+        {@attach outline}
       >
         <header class="year-head">
           <img
@@ -75,22 +72,22 @@
           />
           <div>
             <p class="year-num">{item.year}</p>
-            <h3 class="name">{$t(`common.${item.key}Name`)}</h3>
-            <p class="status">{$t(`common.${item.key}Status`)}</p>
+            <h3 class="name">{t(`${item.key}Name`)}</h3>
+            <p class="status">{t(`${item.key}Status`)}</p>
           </div>
         </header>
 
-        <p class="label">{$t('common.missionSecondary')}</p>
-        <p class="desc">{$t(`common.${item.key}Desc`)}</p>
+        <p class="label">{t('missionSecondary')}</p>
+        <p class="desc">{t(`${item.key}Desc`)}</p>
 
         <ul class="points">
           {#each [1, 2, 3, 4] as n}
-            <li>{$t(`common.${item.key}Point${n}`)}</li>
+            <li>{t(`${item.key}Point${n}`)}</li>
           {/each}
         </ul>
 
         {#if item.note}
-          <p class="note">{$t(`common.${item.key}Note`)}</p>
+          <p class="note">{t(`${item.key}Note`)}</p>
         {/if}
 
         <a
@@ -100,7 +97,7 @@
           rel="noopener noreferrer"
         >
           <Icon src={LuGithub} size="18" />
-          <span>{$t('common.missionRepo')}</span>
+          <span>{t('missionRepo')}</span>
           <Icon src={LuArrowUpRight} size="16" />
         </a>
       </article>

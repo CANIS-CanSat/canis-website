@@ -196,24 +196,48 @@ function cansat2025() {
   M.add('airtag-holder', 'grey', stl(P + 'airtag-holder.stl'));
   M.add('cover', 'grey', stl(P + 'cover.stl'));
 
-  // Battery: LP883440 (8.8 x 34 x 40 mm) in the frame's lower window
-  M.add('battery', 'pouch', box(39.5, 8.6, 33, 33.2, 31.3, 29));
-  M.add('battery', 'flex', box(12, 0.2, 6, 33.2, 35.7, 43));
+  // Battery: LP883440 (40 x 34 x 8.8 mm), standing in the slot in the top of
+  // the frame (x 15.7..50.3, y 26.6..36.0, floor at z 59.5), slid in from
+  // above; its top stays just under the upper body (z 98.75)
+  M.add('battery', 'pouch', box(33.6, 8.6, 38.6, 33.03, 31.32, 59.6 + 19.3));
+  M.add('battery', 'flex', box(8, 0.2, 10, 33.03, 31.32 - 4.4, 91));
 
-  // AirTag in its holder
-  M.add(
-    'airtag',
-    'airtag',
-    cylZ(15.9, 3, 0, 0, 0, 64).applyMatrix4(
-      frame([33, 18, 74], [1, 0, 0], [0, 0, 1], [0, -1, 0])
-    )
-  );
+  // AirTag (31.9 mm across, 8 mm thick) in the holder's pocket: a 16 mm
+  // radius recess centred at x 33.03, z 77, from the front face (y 11.12)
+  // to its floor (y 19.62). The white face looks out, the steel back sits
+  // on the floor. Local z runs outward (-y).
+  const tagF = frame([33.03, 19.62, 77], [1, 0, 0], [0, 0, 1], [0, -1, 0]);
+  const lathe = (pts, seg = 64) =>
+    new THREE.LatheGeometry(
+      pts.map(([r, z]) => new THREE.Vector2(r, z)),
+      seg
+    ).rotateX(Math.PI / 2); // lathe axis y -> z
+  // steel back: a shallow dome, then the white cap with a rounded rim
   M.add(
     'airtag',
     'metal',
-    cylZ(15.2, 4.8, 0, 0, -4.8, 64).applyMatrix4(
-      frame([33, 18, 74], [1, 0, 0], [0, 0, 1], [0, -1, 0])
-    )
+    lathe([
+      [0, 0.4],
+      [9, 0.9],
+      [13.6, 2],
+      [15.2, 3.6],
+      [15.3, 4.7],
+      [0, 4.7],
+    ]),
+    tagF
+  );
+  M.add(
+    'airtag',
+    'airtag',
+    lathe([
+      [0, 4.7],
+      [15.9, 4.7],
+      [15.95, 6.6],
+      [15.5, 7.5],
+      [14.6, 7.95],
+      [0, 8],
+    ]),
+    tagF
   );
 
   // ---- Command and Data Handling board (85 x 38) on the back of the frame
@@ -297,8 +321,15 @@ function cansat2025() {
   osb('osb-right', frame([55.5, 21.35, 72], [0, 1, 0], [0, 0, 1], [1, 0, 0]));
   osb('osb-left', frame([10.5, 41.35, 72], [0, -1, 0], [0, 0, 1], [-1, 0, 0]));
 
-  // ---- ESP32-CAM on the camera block (local X = +x, Y = +z, Z = outward -y)
-  const camF = frame([19.5, 15.7, 9], [1, 0, 0], [0, 0, 1], [0, -1, 0]);
+  // ---- ESP32-CAM on the camera block's sloping front: the face below
+  // z 39.14 leans back 18.4 degrees (normal (0, -0.949, -0.316)), from
+  // y 24.65 at its bottom edge (z 12.14) to y 15.65 at the top. The board
+  // lies on it, its bottom edge on the slope's, so the lens looks forward
+  // and down through the lower body's window.
+  // (local X = +x, Y = up the slope, Z = out of the face)
+  const SLOPE_UP = [0, -0.316, 0.949];
+  const SLOPE_OUT = [0, -0.949, -0.316];
+  const camF = frame([19.53, 24.65, 12.14], [1, 0, 0], SLOPE_UP, SLOPE_OUT);
   const cam = (mat, g) => M.add('camera', mat, g, camF);
   cam('pcb', box(27, 40.5, 1, 13.5, 20.25, 0.5));
   cam('metal', box(16, 17, 2.4, 13.5, 30.5, 2.2));

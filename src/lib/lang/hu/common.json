@@ -1,4 +1,5 @@
 {
+  "skipToContent": "Ugrás a tartalomra",
   "lang": "hu",
   "menuComp": "Versenyről",
   "menuTeam": "Csapat",
@@ -103,8 +104,12 @@
       "desc": "Tartja az ESP32-CAM-et, és az elektronikai blokkhoz van csavarozva."
     },
     "airtag": {
+      "name": "AirTag",
+      "desc": "Egy Apple AirTag, hogy leszállás után megtaláljuk a CanSatet."
+    },
+    "airtagHolder": {
       "name": "AirTag-tartó",
-      "desc": "Egy AirTaget hordoz, hogy leszállás után megtaláljuk a CanSatet."
+      "desc": "Az elektronikai blokk elején, egy kerek zsebben tartja az AirTaget."
     },
     "cover": {
       "name": "Alsó fedél",
@@ -170,28 +175,41 @@
     }
   },
   "teamTitle": "A csapatunk",
-  "teamDesc": "A Szegedi Radnóti Miklós Kísérleti Gimnázium tanulói vagyunk.",
+  "teamDesc": "A Szegedi Radnóti Miklós Kísérleti Gimnázium végzett diákjai vagyunk. Tanulmányainkat ma már különböző területeken folytatjuk, többek között mérnöki, fizika, informatika és matematika szakokon, Magyarország, Németország és Svájc vezető egyetemein.",
   "teamMember1": "Miszori Gergő",
-  "teamMember1Desc": "Csapatvezető & Szoftver",
+  "teamMember1Desc": "Csapatvezető",
   "teamMember2": "Bővíz Dániel",
-  "teamMember2Desc": "3D tervezés & Hardver",
-  "teamMember3": "Miszori Márton",
-  "teamMember3Desc": "Tervezési felügyelő",
-  "teamMember4": "Deák Boldizsár",
-  "teamMember4Desc": "Összeszerelési koordinátor",
+  "teamMember2Desc": "Hardvertervezés",
+  "teamMember3": "Deák Boldizsár",
+  "teamMember4": "Tulkán Dávid",
   "teamMember5": "Bedő Patrik",
-  "teamMember5Desc": "Fizika specialista",
-  "teamMember6": "Tulkán Dávid",
-  "teamMember6Desc": "Média & Kapcsolatok",
-  "teamMember7": "Gergő Gosztolya",
-  "teamMember7Desc": "Földi állomás & Weboldal",
+  "teamMember6": "Gosztolya Gergő",
+  "teamMember7": "Miszori Márton",
   "galleryTitle": "Galéria",
   "reloadImages": "Képek keverése",
   "galleryOpen": "Kép megnyitása",
+  "galleryNext": "Következő kép",
+  "articlesTitle": "Cikkek",
+  "articlesLead": "Amit mások írtak rólunk.",
+  "articlesRead": "A cikk elolvasása",
+  "articlesMore": "További cikkek",
+  "articlesSummaryNote": "Rövid összefoglaló",
+  "articlesInHu": "Magyarul",
+  "articlesInEn": "Angolul",
+  "articleRadnoti2026": "Iskolánk beszámolója arról, hogy a CANIS a tavalyi, portugáliai BME Suborbitals-rakétás repülés után ismét az országos döntőbe, a legjobb tíz csapat közé jutott. Bemutatja 2026-os CanSatünket, amely a rakétából kilökődve szétnyílik, és drónként repül a kijelölt leszállóhelyre.",
+  "articleRadnotiAurora": "Iskolánk az országos döntőn elnyert BME Suborbitals-különdíjunkról: a Project Aurora keretében CanSatünk egy nagy teljesítményű rakéta fedélzetén nagyjából 3 km magasra jut, és ereszkedés közben hajtja végre küldetését.",
+  "articleSzeged365": "Szegedi hírportál a szegedi és zentai csapatok eredményeiről: a CANIS elnyerte a BME Suborbitals különdíját, így CanSatünket Portugáliában egy nagy teljesítményű rakéta nagyjából 3 km magasra viszi.",
+  "articleSzte": "A Szegedi Tudományegyetem a 2025-ös döntőről, ahol a CANIS elnyerte a BME Suborbitals különdíját. Csapatvezetőnk bemutatja levegőminőség-mérő küldetésünket, és azt, hogyan dolgoztuk fel az adatokat rögtön a landolás után.",
+  "articleDelmagyar": "A Délmagyar a radnótis diákok CanSatjének különdíjáról a CanSat Hungary 2025 döntőjén.",
+  "articleSpacejunkie": "A CanSat Hungary 2025 döntőjének hivatalos sajtóközleménye: a tíz döntős csapat üdítősdoboz méretű műholdja, repülésük és a díjak, köztük BME Suborbitals-különdíjunk.",
+  "articleTtik": "Az SZTE Természettudományi és Informatikai Kara arról, hogyan készítették fel oktatói a szegedi és zentai döntős csapatokat, köztük a CANIS-t, az országos döntőre.",
+  "articleRadnoti2025": "Iskolánk hírül adja, hogy a 11.M osztály tanulóiból álló CANIS csapat a 84 induló közül a legjobb tíz között bejutott a CanSat Hungary 2025 országos döntőjébe, és bemutatja a versenyt, a csapatot, mentorait és támogatóit.",
   "close": "Bezárás",
   "sponsorsTitle": "Szponzorok",
   "nexum": "Küldetés szponzor",
   "rmg": "Az alma materünk",
   "uszeged": "Technológiai támogató",
-  "follow": "További információk és tartalmak"
+  "follow": "További információk és tartalmak",
+  "footerPrivacy": "Adatvédelem",
+  "footerSecurity": "Biztonság"
 }

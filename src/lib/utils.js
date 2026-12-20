@@ -1,46 +1,52 @@
-import { clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
 import { FiYoutube, FiGithub, FiInstagram } from 'svelte-icons-pack/fi';
+import { locales } from '#lib/i18n.svelte.js';
 
-export function cn(...inputs) {
-  return twMerge(clsx(inputs));
+// The URLs of the images in `dir` (e.g. 'assets/images/GalleryPictures'),
+// listed at build time in vite.config.js.
+export function listImages(dir) {
+  return (__IMAGE_LISTS__[dir] ?? []).map((file) => `/${dir}/${file}`);
 }
 
-export function preventScroll(e) {
-  e.preventDefault();
+// The language picked with the language button, kept in localStorage.
+// Storage can be blocked (private modes, strict settings): then nothing is kept.
+const SAVED_LOCALE = 'lang';
+
+export function savedLocale() {
+  try {
+    const saved = localStorage.getItem(SAVED_LOCALE);
+    return locales.includes(saved) ? saved : null;
+  } catch {
+    return null;
+  }
 }
 
-// Fills `images` in place with the URLs of the images in `dir`
-// (e.g. 'assets/images/GalleryPictures'), listed at build time in vite.config.js.
-export function loadImages(images, dir) {
-  const files = __IMAGE_LISTS__[dir] ?? [];
-  images.splice(0, images.length, ...files.map((file) => `/${dir}/${file}`));
+export function saveLocale(locale) {
+  try {
+    localStorage.setItem(SAVED_LOCALE, locale);
+  } catch {
+    // not remembered; the page still switches
+  }
 }
 
-export function setCookie(name, value, days) {
-  const expires = new Date(Date.now() + days * 864e5).toUTCString(); // Set expiration date
-  document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/`;
+// The first of the browser's languages the site has, else English.
+export function preferredLocale() {
+  for (const tag of navigator.languages ?? [navigator.language]) {
+    const base = tag?.toLowerCase().split('-')[0];
+    if (locales.includes(base)) return base;
+  }
+  return 'en';
 }
 
-export function getCookie(name) {
-  const cookies = document.cookie.split('; '); // Split on '; '
-  const cookie = cookies.find((cookie) => cookie.startsWith(name + '='));
-
-  return cookie ? cookie.substring(name.length + 1) : null;
-}
-
-export let socialLinks = [
+export const socialLinks = [
   {
     icon: FiYoutube,
     url: 'https://www.youtube.com/@canisrmg',
     name: 'YouTube',
   },
-  { icon: FiGithub, url: 'https://bit.ly/canis-gh', name: 'GitHub' },
-  { icon: FiInstagram, url: 'https://bit.ly/canis-ig', name: 'Instagram' },
+  { icon: FiGithub, url: 'https://github.com/CANIS-CanSat', name: 'GitHub' },
+  {
+    icon: FiInstagram,
+    url: 'https://www.instagram.com/canisrmg/',
+    name: 'Instagram',
+  },
 ];
-
-export let isTouchscreen = false;
-
-export function setup() {
-  isTouchscreen = window.matchMedia('(pointer: coarse)').matches;
-}

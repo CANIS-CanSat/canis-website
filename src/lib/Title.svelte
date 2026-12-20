@@ -1,5 +1,5 @@
 <script>
-  import { t, locale } from '$lib/translations';
+  import { t } from '#lib/i18n.svelte.js';
 </script>
 
 <atropos-component
@@ -10,35 +10,41 @@
   rotate-x-max="5"
   rotate-y-max="5"
 >
-  <p class="subtitle m-0 w-full" data-atropos-offset="0.1">
-    {#key locale}
-      {$t('common.mainSubtitle')}
-    {/key}
+  <p class="subtitle" data-atropos-offset="0.1">
+    {t('mainSubtitle')}
   </p>
-  <h1 class="title leading-none w-full uppercase" data-atropos-offset="0.1">
-    canis
-  </h1>
+  <h1 class="title" data-atropos-offset="0.1">canis</h1>
 </atropos-component>
 
-<style lang="stylus">
-  .atropos
-    height: fit-content
+<style>
+  .atropos {
+    height: fit-content;
+  }
 
-  .title
-    font-size: clamp(100px, 12.5vw, 250px)
-    height: fit-content
-    padding: 0 2rem
-    color: var(--title-color)
+  .title {
+    width: 100%;
+    height: fit-content;
+    padding: 0 2rem;
+    font-size: clamp(100px, 12.5vw, 250px);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--title-color);
+  }
 
-  // very narrow phones: keep CANIS within the screen
-  @media (max-width: 416px)
-    .title
-      font-size: 24vw
+  /* very narrow phones: keep CANIS within the screen */
+  @media (max-width: 416px) {
+    .title {
+      font-size: 24vw;
+    }
+  }
 
-  .subtitle
-    font-size: clamp(20px, 1.25vw, 30px)
-    text-align: center
-    height: fit-content
-    padding: 0 2rem
-    line-height: 1
+  .subtitle {
+    width: 100%;
+    height: fit-content;
+    margin: 0;
+    padding: 0 2rem;
+    font-size: clamp(20px, 1.25vw, 30px);
+    line-height: 1;
+    text-align: center;
+  }
 </style>
