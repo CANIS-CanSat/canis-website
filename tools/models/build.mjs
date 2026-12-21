@@ -604,12 +604,9 @@ function writeGLB(M, file, extrasFor) {
       bytes.byteOffset,
       bytes.byteLength
     );
-    const enc =
-      mode === 'ATTRIBUTES'
-        ? MeshoptEncoder.encodeVertexBuffer(raw, count, stride)
-        : mode === 'TRIANGLES'
-          ? MeshoptEncoder.encodeIndexBuffer(raw, count, stride)
-          : MeshoptEncoder.encodeIndexSequence(raw, count, stride);
+    // encodeGltfBuffer keeps vertex data in format v0, the only one that
+    // EXT_meshopt_compression allows; encodeVertexBuffer writes v1 since 1.0
+    const enc = MeshoptEncoder.encodeGltfBuffer(raw, count, stride, mode);
     const at = pushView(enc);
     const view = bufferViews[at];
     fallback += (4 - (fallback % 4)) % 4;
