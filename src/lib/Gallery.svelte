@@ -217,7 +217,7 @@
         {#key shown}
           {#each shown as img, i (img)}
             <button
-              class={['tile', { loading: !loaded[img] }]}
+              class={['tile', { loading: !loaded[img], near }]}
               style:grid-area="t{i + 1}"
               type="button"
               aria-label={t('galleryOpen')}
@@ -305,6 +305,9 @@
         )
         0 0 / 300% 100%,
       rgba(255, 255, 255, 0.04);
+  }
+
+  .tile.loading.near {
     animation: shimmer 1.4s linear infinite;
   }
 
@@ -335,7 +338,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .tile.loading {
+    .tile.loading.near {
       animation: none;
     }
   }

@@ -16,16 +16,22 @@
   //   so after the tilt the horizon glow scrolls away with the page.
   // Script only draws the star panels once (and again on resize) and keeps
   // the browser's toolbar colours in step.
+  // Devices too slow for this get a light version: the stars do not twinkle
+  // and lie on one layer per panel at one pixel per CSS pixel. Out of view,
+  // the twinkling stops everywhere.
   import { onMount } from 'svelte';
 
   let sky = $state();
   // reduced motion: the stars do not twinkle
   let still = $state(false);
+  let light = $state(false);
+  let away = $state(false);
   let camera = $state();
 
   const DEG = Math.PI / 180;
   const HALF = 15 * DEG; // each panel spans 30 degrees of the tilt
   const GROUPS = 4; // twinkle groups
+  const SLOW_FRAME = 36; // ms on average, so phones held at 30 fps keep the full sky
   const MAX_PIXELS = 16e6; // all star canvases together, in device pixels
   const SKY = [0, 0, 0]; // --section1-bg
   const NAVY = [3, 12, 33]; // --primary-bg
@@ -82,11 +88,12 @@
     // ever see are kept. A panel touches the sphere of radius F round the eye
     // at its centre; a star sits where its direction meets the panel, drawn
     // a little larger the further that is, so it looks the same size.
-    function build() {
+    function build(again = false) {
       const nw = sky.clientWidth;
       const nh = sky.clientHeight;
       // phones resize the viewport when the address bar slides; ignore small height changes
-      if (nw === w && Math.abs(nh - h) < 120 && panels.length) return;
+      if (!again && nw === w && Math.abs(nh - h) < 120 && panels.length) return;
+      const groups = light ? 1 : GROUPS;
       w = nw;
       h = nh;
       const F = Math.max(w, h) * 0.62;
@@ -128,12 +135,12 @@
       panels = panels.filter((p) => p.stars.length);
 
       const area = panels.reduce(
-        (sum, { box: b }) => sum + (b[2] - b[0]) * (b[3] - b[1]) * GROUPS,
+        (sum, { box: b }) => sum + (b[2] - b[0]) * (b[3] - b[1]) * groups,
         0
       );
       const scale = Math.min(
         devicePixelRatio || 1,
-        2,
+        light ? 1 : 2,
         Math.sqrt(MAX_PIXELS / Math.max(1, area))
       );
 
@@ -154,7 +161,7 @@
           el.style.width = `${pw}px`;
           el.style.height = `${ph}px`;
           el.style.transform = `matrix3d(1,0,0,0, 0,${c},${sn},0, 0,${-sn},${c},0, ${tx},${ty},${tz},1)`;
-          for (let g = 0; g < GROUPS; g++) {
+          for (let g = 0; g < groups; g++) {
             const canvas = document.createElement('canvas');
             canvas.width = Math.ceil(pw * scale);
             canvas.height = Math.ceil(ph * scale);
@@ -164,7 +171,7 @@
             ctx.scale(scale, scale);
             ctx.translate(-u0, -v0);
             for (const s of panel.stars) {
-              if (s.group !== g) continue;
+              if (s.group % groups !== g) continue;
               ctx.fillStyle = `rgba(${s.color},${s.alpha})`;
               if (s.size < 1) {
                 ctx.fillRect(s.u - s.r, s.v - s.r, s.r * 2, s.r * 2);
@@ -225,12 +232,48 @@
     ro.observe(sky);
     build();
     still = reduceMotion.matches;
+
+    const io = new IntersectionObserver(([entry]) => {
+      away = !entry.isIntersecting;
+    });
+    io.observe(sky);
+
+    // Times a second of frames, once the page has settled and again when the
+    // visitor first scrolls.
+    let probe = 0;
+    function measure() {
+      if (light || away || probe) return;
+      let first = 0;
+      let last = 0;
+      let count = 0;
+      const step = (now) => {
+        probe = 0;
+        // the page was in the background, or the sky left the screen
+        if (away || (last && now - last > 1000)) return;
+        first ||= now;
+        last = now;
+        if (now - first < 1000) {
+          count++;
+          probe = requestAnimationFrame(step);
+        } else if ((now - first) / count > SLOW_FRAME) {
+          light = true;
+          build(true);
+        }
+      };
+      probe = requestAnimationFrame(step);
+    }
+    const settled = setTimeout(measure, 2500);
+    addEventListener('scroll', measure, { passive: true, once: true });
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
     return () => {
       root.style.backgroundColor = '';
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(probe);
+      clearTimeout(settled);
+      io.disconnect();
       ro.disconnect();
+      removeEventListener('scroll', measure);
       removeEventListener('scroll', onScroll);
       removeEventListener('resize', onScroll);
     };
@@ -238,7 +281,7 @@
 </script>
 
 <div class="track" aria-hidden="true">
-  <div class={['sky', { still }]} bind:this={sky}>
+  <div class={['sky', { still: still || light, away }]} bind:this={sky}>
     <div class="fill navy scrolled"></div>
     <div class="fill centre-glow scrolled"></div>
     <div class="horizon scrolled">
@@ -376,6 +419,10 @@
   .still .camera :global(canvas) {
     animation: none;
     opacity: 0.78;
+  }
+
+  .away .camera :global(canvas) {
+    animation-play-state: paused;
   }
 
   /* Without scroll-driven animations the script sets --p (0 to 1) and the

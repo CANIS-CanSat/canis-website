@@ -65,6 +65,7 @@ Gallery photos ─► tools/thumbs/build.mjs ─► GalleryPictures/thumbs/*.web
 | `src/lib/models/` | The 3D viewer (three.js) and each model's camera, labels and take-apart steps (`configs.js`). |
 | `tools/models/` | Turns the CAD files in `sources/` into the compressed `.glb` models, and checks the take-apart steps for collisions. |
 | `tools/thumbs/` | Makes the gallery's 480 and 960 pixel wide WebP thumbnails. |
+| `tools/icons/` | Draws the icons and the link preview from the landing page's logo (`pnpm icons`). |
 | `static/` | Photos, models, icons, `robots.txt`, the sitemap and the security headers (`_headers`). |
 
 Rebuild the models after changing a CAD file in `tools/models/sources/`:

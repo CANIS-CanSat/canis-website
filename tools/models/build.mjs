@@ -33,11 +33,8 @@ await MeshoptEncoder.ready;
 // ---------- materials ----------
 const MATERIALS = {
   white: { color: '#e2e0d6', rough: 0.55 },
-  ivory: { color: '#dcd8c2', rough: 0.6 },
   dark: { color: '#404146', rough: 0.55 },
   grey: { color: '#5d5d5d', rough: 0.6 },
-  midgrey: { color: '#55554f', rough: 0.55 },
-  arm: { color: '#3c3d42', rough: 0.5 },
   pcb: { color: '#202126', rough: 0.5 },
   pcbEdge: { color: '#060502', rough: 0.7 },
   chip: { color: '#232428', rough: 0.4 },
@@ -57,16 +54,12 @@ const MATERIALS = {
   cdhBottom: { color: '#ffffff', rough: 0.5, map: 'cdh-bottom.jpg' },
   osbTop: { color: '#ffffff', rough: 0.5, map: 'osb-top.jpg' },
   osbBottom: { color: '#ffffff', rough: 0.5, map: 'osb-bottom.jpg' },
-  // DroneSat components
-  pack: { color: '#2a2b30', rough: 0.5 },
+  // only on the DroneSat; its whites, blacks, greys and metals are the ones above
   tattu: { color: '#a51d27', rough: 0.45 },
   wireRed: { color: '#b3202a', rough: 0.5 },
-  wireBlack: { color: '#1b1b1e', rough: 0.5 },
-  bell: { color: '#34363c', rough: 0.35, metal: 0.4 },
+  bell: { color: '#404146', rough: 0.35, metal: 0.4 }, // dark, but metal
   prop: { color: '#3f5f9a', rough: 0.35 },
   servo: { color: '#2b3550', rough: 0.5 },
-  vtxCase: { color: '#8a8d93', rough: 0.35, metal: 0.6 },
-  ceramic: { color: '#b9ad8e', rough: 0.6 },
   rx: { color: '#ffffff', rough: 0.5, map: 'rx.jpg' },
 };
 
@@ -352,22 +345,28 @@ function dronesat2026() {
   for (const m of meshes) {
     if (/^arm/.test(m.name)) {
       const id = `arm-${++a}`;
-      M.add(id, 'arm', m.geometry);
+      M.add(id, 'dark', m.geometry);
       const c = m.geometry.boundingBox.getCenter(new THREE.Vector3());
       const d = new THREE.Vector3(c.x, c.y, 0).normalize();
+      // the hinge pin: the 3.4 mm hole through the arm's root, measured
+      // in the STEP at 27.51 mm out from the axis and 107 mm up
       arms.push({
         id,
-        pivot: [d.x * 26.9, d.y * 26.9, 106.4],
+        pivot: [d.x * 27.51, d.y * 27.51, 107],
         dir: [d.x, d.y, 0],
       });
-    } else if (m.name === 'lock') M.add('lock', 'midgrey', m.geometry);
-    else if (m.name === 'servo-mount')
-      M.add('servo-mount', 'midgrey', m.geometry);
-    else if (m.name === 'lower-body') M.add('lower-body', 'ivory', m.geometry);
-    else if (m.name === 'upper-body') M.add('upper-body', 'ivory', m.geometry);
+    } else if (m.name === 'lock') M.add('lock', 'grey', m.geometry);
+    else if (m.name === 'servo-mount') M.add('servo-mount', 'grey', m.geometry);
+    else if (m.name === 'lower-body') M.add('lower-body', 'white', m.geometry);
+    else if (m.name === 'upper-body') M.add('upper-body', 'white', m.geometry);
     else console.warn('unknown mesh', m.name);
   }
   // motors and propellers on the arm tips (the STEP has the arms swung out)
+  // Folded, the propellers hang in the lower body's V-shaped grooves, which
+  // are widest at the outside: they sit PROP_UP high on their shafts and rest
+  // turned by a few degrees, which clears both bodies by 0.4 mm or more.
+  const PROP_UP = 3;
+  const PROP_REST = { 'arm-1': 5, 'arm-2': -2, 'arm-3': 6, 'arm-4': -2 };
   for (const a of [...arms]) {
     const id = a.id.replace('arm', 'motor');
     const [dx, dy] = a.dir;
@@ -377,16 +376,20 @@ function dronesat2026() {
       .setPosition(dx * 75, dy * 75, 0);
     M.add(id, 'metal', cylZ(5.5, 1.5, 0, 0, 96.5), at);
     M.add(id, 'bell', cylZ(6.95, 6, 0, 0, 98), at);
-    M.add(id, 'metal', cylZ(0.75, 3.5, 0, 0, 104), at);
+    M.add(id, 'metal', cylZ(0.75, 3.5 + PROP_UP, 0, 0, 104), at);
     const pid = a.id.replace('arm', 'prop');
-    M.add(pid, 'prop', cylZ(2.5, 3.6, 0, 0, 104.4), at);
+    const rest = new THREE.Matrix4()
+      .makeRotationZ(THREE.MathUtils.degToRad(PROP_REST[a.id]))
+      .setPosition(0, 0, PROP_UP)
+      .premultiply(at);
+    M.add(pid, 'prop', cylZ(2.5, 3.6, 0, 0, 104.4), rest);
     for (const side of [1, -1]) {
       // blades along the arm, so they lie in the body's grooves when folded
       const blade = new THREE.BoxGeometry(23, 5.5, 0.8)
         .translate(11.5 + 2, 0, 0)
         .rotateX(side * 0.21);
       if (side < 0) blade.rotateZ(Math.PI);
-      M.add(pid, 'prop', blade.translate(0, 0, 106.2), at);
+      M.add(pid, 'prop', blade.translate(0, 0, 106.2), rest);
     }
     arms.push({ ...a, id });
     // the propeller also turns about the motor shaft
@@ -398,14 +401,14 @@ function dronesat2026() {
   const LW = frame([0, 0, 0], [r2, r2, 0], [-r2, r2, 0], [0, 0, 1]);
   // battery (Tattu R-Line 4S 850 mAh), slid in from the open side
   // (the pocket's far end is round, so the pack runs from there to the open side)
-  M.add('battery', 'pack', box(49, 31, 29.8, 4.3, 0, 22.6), LW);
+  M.add('battery', 'chip', box(49, 31, 29.8, 4.3, 0, 22.6), LW);
   M.add('battery', 'tattu', box(22, 31.3, 30.1, 2, 0, 22.6), LW);
   const alongU = (r, h, u0, w, z) =>
     new THREE.CylinderGeometry(r, r, h, 12)
       .rotateZ(Math.PI / 2)
       .translate(u0 + h / 2, w, z);
   M.add('battery', 'wireRed', alongU(1, 2.2, 28.8, 2.5, 31), LW);
-  M.add('battery', 'wireBlack', alongU(1, 2.2, 28.8, -2.5, 31), LW);
+  M.add('battery', 'header', alongU(1, 2.2, 28.8, -2.5, 31), LW);
   // optical flow + LiDAR (MicoAir MTF-02P) in the floor, looking down
   // (sizes and places below are fitted to the pockets, checked for clearance)
   M.add('flow', 'pcb', box(21, 15.4, 1.2, 0.2, 0, 6.9), LW);
@@ -454,7 +457,7 @@ function dronesat2026() {
   };
   M.add('gps', 'chip', box(10, 10, 1.8, 0, 0, 102.3));
   M.add('gps', 'pcb', rounded(25, 3, 103.2, 1.6));
-  M.add('gps', 'ceramic', box(22, 22, 4, 0, 0, 106.8));
+  M.add('gps', 'plastic', box(22, 22, 4, 0, 0, 106.8));
   M.add('gps', 'metal', box(15, 15, 0.2, 0, 0, 108.9));
   // flight controller under the screw bosses, video transmitter below it
   M.add('fc', 'pcb', box(32, 32, 1.6, 0, 0, 98));
@@ -478,9 +481,9 @@ function dronesat2026() {
   for (const x of [-12.75, 12.75])
     for (const y of [-12.75, 12.75])
       M.add('fc', 'metal', cylZ(1.3, 13, x, y, 86, 16));
-  M.add('vtx', 'vtxCase', box(31.5, 31.5, 7.4, 0, 0, 89.9));
+  M.add('vtx', 'metal', box(31.5, 31.5, 7.4, 0, 0, 89.9));
   for (let i = -3; i <= 3; i++)
-    M.add('vtx', 'vtxCase', box(26, 1.2, 1.2, 0, i * 3.6, 94.2));
+    M.add('vtx', 'metal', box(26, 1.2, 1.2, 0, i * 3.6, 94.2));
   M.add('vtx', 'gold', cylZ(1.4, 1.2, 13, -10, 93.6, 16));
 
   // two linear servos under the servo disk, turning the lock disk

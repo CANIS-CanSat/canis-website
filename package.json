@@ -18,7 +18,8 @@
     "format": "prettier --write .",
     "models": "node tools/models/build.mjs",
     "models:check": "DUMP=node_modules/.cache/models node tools/models/build.mjs && node tools/models/check.mjs node_modules/.cache/models",
-    "thumbs": "node tools/thumbs/build.mjs"
+    "thumbs": "node tools/thumbs/build.mjs",
+    "icons": "node tools/icons/build.mjs"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^4.0.1",

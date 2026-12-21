@@ -33,6 +33,13 @@ const MAX_PIXELS = 4.2e6; // cap for the full-screen viewer on large, dense scre
 const IDLE_SPEED = MathUtils.degToRad(14); // per second, while a taken-apart card is hovered
 const IDLE_DELAY = 3500; // ms without interaction before the viewer starts turning
 
+// Slow devices: when most frames of a movement take longer than SLOW_FRAME,
+// every view draws fewer pixels from then on, down to MIN_RATIO per CSS pixel.
+const SLOW_FRAME = 40; // ms, so phones held at 30 fps to save power keep full detail
+const WINDOW = 16; // frames looked at together
+const MIN_RATIO = 1;
+let detail = 1; // shared, so the viewer starts where the cards left off
+
 // ---------- loading ----------
 const cache = new Map();
 function loadTemplate(url) {
@@ -220,6 +227,8 @@ export async function createStage(
   renderer.toneMappingExposure = 1;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
+  // the light stands still, so the shadows are only redrawn when parts move
+  renderer.shadowMap.autoUpdate = false;
 
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
@@ -295,6 +304,9 @@ export async function createStage(
   let duration = view.duration ?? 1.8;
   let width = 0;
   let height = 0;
+  let drawnDetail = 0;
+  let slowFrames = 0;
+  let seenFrames = 0;
   let frame = 0;
   let last = 0;
   let disposed = false;
@@ -326,6 +338,7 @@ export async function createStage(
       model.root.rotation.y += idle;
       model.root.updateMatrixWorld(true);
     }
+    renderer.shadowMap.needsUpdate = true;
   }
 
   // distance at which the model's cylinder of space fits the view
@@ -362,12 +375,14 @@ export async function createStage(
   function resize() {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
-    if (w === width && h === height) return;
+    if (w === width && h === height && detail === drawnDetail) return;
     width = w;
     height = h;
+    drawnDetail = detail;
     let ratio = Math.min(window.devicePixelRatio || 1, 2);
     if (w * h * ratio * ratio > MAX_PIXELS)
       ratio = Math.max(1, Math.sqrt(MAX_PIXELS / (w * h)));
+    ratio = Math.max(MIN_RATIO, ratio * detail);
     renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
     renderer.getDrawingBufferSize(outline.resolution.value);
@@ -382,9 +397,21 @@ export async function createStage(
     onChange?.();
   }
 
+  // Counts slow frames while something moves; one long pause does not matter.
+  function watchSpeed(ms) {
+    seenFrames++;
+    if (ms > SLOW_FRAME) slowFrames++;
+    if (seenFrames < WINDOW) return;
+    if (slowFrames > WINDOW / 2 && renderer.getPixelRatio() > MIN_RATIO)
+      detail *= 0.7;
+    seenFrames = slowFrames = 0;
+  }
+
   function loop(now) {
     if (disposed) return;
     inLoop = true;
+    if (last) watchSpeed(now - last);
+    if (detail !== drawnDetail) resize();
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
     last = now;
     let busy = false;
@@ -437,7 +464,7 @@ export async function createStage(
   if (interactive) {
     // the viewer opens taken apart, or put together to come apart in view
     t = target = assembled ? 0 : 1;
-    applyExplode(model, config, t);
+    pose();
     controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
@@ -455,7 +482,7 @@ export async function createStage(
     controls.update();
     wake(false);
   } else {
-    applyExplode(model, config, 0);
+    pose();
     placeCamera();
   }
 

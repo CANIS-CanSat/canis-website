@@ -282,6 +282,8 @@ html {
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   background-color: var(--primary-bg);
   overflow-x: clip;
+  /* no accidental double-tap zoom; pinching still enlarges the page */
+  touch-action: manipulation;
 }
 
 body {

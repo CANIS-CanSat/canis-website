@@ -82,6 +82,7 @@
     opening = true;
     openAssembled = !(stage && wantApart);
     viewerOpen = true;
+    stage?.spin(false); // the viewer covers the card
   }
 
   function key(event) {
@@ -106,7 +107,10 @@
   <div class="stage">
     <canvas class={{ ready: status === 'ready' }} bind:this={canvas}></canvas>
     {#if status !== 'ready' && status !== 'error'}
-      <div class="skeleton" aria-hidden="true"></div>
+      <div
+        class={['skeleton', { loading: status === 'loading' }]}
+        aria-hidden="true"
+      ></div>
     {/if}
     {#if status === 'error'}
       <p class="error">{t('satUnavailable')}</p>
@@ -172,6 +176,9 @@
       ),
       rgba(255, 255, 255, 0.03);
     background-size: 250% 100%;
+  }
+
+  .skeleton.loading {
     animation: shimmer 1.6s linear infinite;
   }
 
