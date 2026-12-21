@@ -236,8 +236,11 @@ function cansat2025() {
     tagF
   );
 
-  // ---- Command and Data Handling board (85 x 38) on the back of the frame
-  const cdhF = frame([13.5, 51.3, 97.4], [0, 0, -1], [-1, 0, 0], [0, 1, 0]);
+  // ---- Command and Data Handling board (85 x 38), standing on the frame's
+  // bottom plate. It is this far in (y) so that the boards plugged into its
+  // back fit in the body: the GPS, the tallest, ends at y 59.0, just short of
+  // the body's inner wall (y 59.3).
+  const cdhF = frame([13.5, 45.3, 97.4], [0, 0, -1], [-1, 0, 0], [0, 1, 0]);
   for (const it of board(85, 38, 'cdhTop', 'cdhBottom'))
     M.add('cdh', it.mat, it.g, cdhF);
 
@@ -254,10 +257,11 @@ function cansat2025() {
   }
   for (const y of [1.27, 21.59])
     M.add('feather', 'header', box(40.6, 2.5, 2.5, 29, y, -1.25), featherF);
-  // Mini GPS PA1010D on top, GPS end at the top
+  // Mini GPS PA1010D on top, GPS end at the top; its headers are taller, as
+  // the coin cell under it is 4 mm thick
   const gpsF = new THREE.Matrix4().multiplyMatrices(
     cdhF,
-    frame([6.3, -32.4, 1.6 + 2.5], [1, 0, 0], [0, 1, 0], [0, 0, 1])
+    frame([6.3, -32.4, 1.6 + 4.1], [1, 0, 0], [0, 1, 0], [0, 0, 1])
   );
   for (const m of ada('4415_Mini_GPS_PA1010D.step', { lin: 0.003, ang: 0.8 })) {
     const s = m.geometry.boundingBox.getSize(new THREE.Vector3());
@@ -265,7 +269,7 @@ function cansat2025() {
     M.add('gps', adafruitMat(m), m.geometry, gpsF);
   }
   for (const v of [9.6, 30])
-    M.add('gps', 'header', box(15, 2.5, 2.5, 18.7, -v, 1.6 + 1.25), cdhF);
+    M.add('gps', 'header', box(15, 2.5, 4.1, 18.7, -v, 1.6 + 2.05), cdhF);
 
   // Bottom side (Z < 0): radio, IMU, RBF jack, buzzer
   const under = (id, mat, g) => M.add(id, mat, g, cdhF);

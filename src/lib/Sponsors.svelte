@@ -38,7 +38,7 @@
 
   <ul class="sponsors">
     {#each sponsors as s, i}
-      <li {@attach reveal(i * 120)}>
+      <li class={s.label} {@attach reveal(i * 120)}>
         <a
           class="sponsor"
           href={s.href}
@@ -89,7 +89,15 @@
   }
 
   li {
+    container-type: inline-size;
     display: flex;
+  }
+
+  /* one below the other, the school comes last */
+  @media (max-width: 639.98px) {
+    li.rmg {
+      order: 1;
+    }
   }
 
   .sponsor {
@@ -100,34 +108,42 @@
   }
 
   .inner {
+    --widest: min(272px, 100cqi - 32px); /* the padding's 32px off the column */
     height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     gap: 18px;
     padding: clamp(24px, 3vw, 40px) 16px;
     text-align: center;
   }
 
-  /* same logo height in every column, so the labels line up */
   .logo-box {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: clamp(84px, 10vw, 128px);
     transition: transform 0.4s var(--ease-out);
   }
 
-  @media (hover: hover) {
-    .sponsor:hover .logo-box {
-      transform: scale(1.08);
+  /* side by side: as high as the tallest logo, so the labels line up */
+  @media (min-width: 640px) {
+    .logo-box {
+      height: calc(var(--widest) * 0.463);
     }
   }
 
-  .sponsor:focus-visible .logo-box {
-    transform: scale(1.08);
+  /* only with a mouse or trackpad: nothing moves on touch screens */
+  @media (hover: hover) and (pointer: fine) {
+    .sponsor:hover .logo-box,
+    .sponsor:focus-visible .logo-box {
+      transform: scale(1.08);
+    }
+
+    .sponsor:hover .label,
+    .sponsor:focus-visible .label {
+      color: var(--title-color);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -136,40 +152,34 @@
     }
   }
 
+  /* The logos look the same size when they cover the same area, not when they
+     are equally wide or high. So each width is a share of the widest one's,
+     worked out from the logo's proportions. The wordmark covers a little more:
+     its thin letters look smaller than they are. */
   .logo {
     display: block;
-    max-width: 100%;
-    max-height: 100%;
+    height: auto;
     overflow: visible;
   }
 
-  .logo.shield {
-    height: 100%;
-    width: auto;
-  }
-
   .logo.wordmark {
-    width: min(260px, 90%);
-    height: auto;
+    width: var(--widest);
   }
 
   .logo.wordmark path {
     fill: #fff;
   }
 
-  /* narrow enough that its height stays within the box */
   .logo.stacked {
-    width: min(200px, 85%);
-    height: auto;
+    width: calc(var(--widest) * 0.668);
+  }
+
+  .logo.shield {
+    width: calc(var(--widest) * 0.395);
   }
 
   .label {
     font-size: clamp(12px, 1vw, 14px);
     transition: color 0.4s var(--ease-out);
-  }
-
-  .sponsor:hover .label,
-  .sponsor:focus-visible .label {
-    color: var(--title-color);
   }
 </style>
