@@ -344,7 +344,7 @@ export async function createStage(
   // distance at which the model's cylinder of space fits the view
   function fit(at = t) {
     const b = bounds(at);
-    const centre = new Vector3(0, (b.yMin + b.yMax) / 2, 0);
+    const centre = new Vector3(0, middle(at), 0);
     const half = (b.yMax - b.yMin) / 2;
     const tanV = Math.tan(MathUtils.degToRad(camera.fov) / 2);
     const tanH = tanV * (width / Math.max(1, height));
@@ -364,6 +364,19 @@ export async function createStage(
       }
     }
     return { centre, dist };
+  }
+
+  const middle = (at) => {
+    const b = bounds(at);
+    return (b.yMin + b.yMax) / 2;
+  };
+
+  // viewer: keep the orbit point at the model's middle while it comes apart
+  // or together. The camera moves along, so the user's angle and zoom stay.
+  function followMiddle(from, to) {
+    const dy = middle(to) - middle(from);
+    controls.target.y += dy;
+    camera.position.y += dy;
   }
 
   function placeCamera() {
@@ -424,7 +437,8 @@ export async function createStage(
       // coming back together also undoes the idle turn
       if (target < before) idle *= before > 0 ? t / before : 0;
       pose();
-      if (!controls) placeCamera();
+      if (controls) followMiddle(before, t);
+      else placeCamera();
       busy = t !== target;
       if (!busy && finished) {
         const done = finished;
@@ -469,7 +483,9 @@ export async function createStage(
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.rotateSpeed = 0.8;
-    const { centre, dist } = fit(1);
+    // far enough away for the taken-apart model, around its middle as it is now
+    const { dist } = fit(1);
+    const centre = new Vector3(0, middle(t), 0);
     controls.target.copy(centre);
     camera.position.copy(centre).addScaledVector(dir, dist);
     controls.minDistance = Math.max(rest.yMax - rest.yMin, rest.r * 2) * 0.45;
