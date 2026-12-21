@@ -6,7 +6,8 @@
   import SectionHeading from '#lib/SectionHeading.svelte';
 
   // In page order; the drawings are named after the old member numbers.
-  // Only the first two have a position: everyone did a bit of everything.
+  // Of the students only the first two have a position: everyone did a bit of
+  // everything. The last two are our mentors.
   const members = [
     { avatar: 'img1.svg', role: true },
     { avatar: 'img2.svg', role: true },
@@ -15,6 +16,8 @@
     { avatar: 'img5.svg' },
     { avatar: 'img7.svg' },
     { avatar: 'img3.svg' },
+    { avatar: 'img8.svg', role: true },
+    { avatar: 'img9.svg', role: true },
   ].map((m, i) => ({ ...m, key: 'teamMember' + (i + 1) }));
 
   let avatars = $state({});
