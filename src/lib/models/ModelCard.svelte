@@ -1,7 +1,6 @@
 <script>
   import { onMount } from 'svelte';
   import { t } from '#lib/i18n.svelte.js';
-  import { outline } from '#lib/outline.js';
   import ModelViewer from './ModelViewer.svelte';
 
   let { config } = $props();
@@ -94,8 +93,7 @@
 </script>
 
 <div
-  class="card lift model"
-  {@attach outline}
+  class="model"
   role="button"
   tabindex="0"
   aria-label="{t('modelExplore')}: {config.year} {t(config.name)}"
@@ -116,17 +114,22 @@
       <p class="error">{t('satUnavailable')}</p>
     {/if}
   </div>
-  <div class="meta">
-    <div>
-      <span class="year">{config.year}</span>
-      <h3 class="name">{t(`${config.name}`)}</h3>
-    </div>
-    {#if status !== 'error'}
-      <span class="explore" aria-hidden="true">
-        {t('modelExplore')}
-      </span>
-    {/if}
-  </div>
+  {#if status !== 'error'}
+    <span class="explore" aria-hidden="true">
+      <!-- a CanSat whose halves come apart with the model -->
+      <svg viewBox="0 0 24 24" width="18" height="18">
+        <g class="upper">
+          <ellipse cx="12" cy="6" rx="6" ry="2.4" />
+          <path d="M6 6v6c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4V6" />
+        </g>
+        <path
+          class="lower"
+          d="M6 12c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4v6c0 1.3-2.7 2.4-6 2.4S6 19.3 6 18z"
+        />
+      </svg>
+      {t('modelExplore')}
+    </span>
+  {/if}
 </div>
 
 {#if viewerOpen}
@@ -137,7 +140,9 @@
   .model {
     display: flex;
     flex-direction: column;
-    padding: 8px 8px 20px;
+    align-items: center;
+    padding-bottom: 8px;
+    border-radius: var(--radius-md);
     cursor: pointer;
     outline: none;
   }
@@ -201,53 +206,76 @@
     text-align: center;
   }
 
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 12px 16px;
-    padding: 0 12px;
-  }
-
-  .year {
-    display: block;
-    font-size: 30px;
-    line-height: 1;
-    letter-spacing: 0.08em;
-    color: var(--title-color);
-  }
-
-  .name {
-    margin: 8px 0 0;
-    font-size: 14px;
-    font-weight: 400;
-    letter-spacing: 0.08em;
-    color: var(--accent-soft);
-  }
-
-  /* always visible in the accent colour; underlined while hovered */
+  /* Looks like a button, a slim one like the gallery's shuffle, and fills
+     with the accent while hovered; the whole model is what is clicked. */
   .explore {
-    padding-bottom: 3px;
-    font-size: 15px;
-    letter-spacing: 0.04em;
-    color: var(--accent-soft);
-    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px
-      no-repeat;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 0 18px 0 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(138, 92, 255, 0.55);
+    color: var(--title-color);
+    background: rgba(85, 0, 255, 0.16);
+    font-size: 14px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
     transition:
-      color 0.3s var(--ease-out),
-      background-size 0.4s var(--ease-out);
+      background-color 0.35s var(--ease-out),
+      border-color 0.35s var(--ease-out),
+      transform 0.3s var(--ease-out);
+  }
+
+  .explore svg {
+    flex: none;
+    overflow: visible;
+    fill: none;
+    stroke: #b79bff;
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+    transition: stroke 0.35s var(--ease-out);
+  }
+
+  .upper,
+  .lower {
+    transition: transform 0.5s var(--ease-out);
   }
 
   .model:hover .explore,
   .model:focus-visible .explore {
-    color: var(--title-color);
-    background-size: 100% 1px;
+    border-color: var(--accent-soft);
+    background: var(--accent-color);
+  }
+
+  .model:hover .explore svg,
+  .model:focus-visible .explore svg {
+    stroke: var(--title-color);
+  }
+
+  .model:hover .upper,
+  .model:focus-visible .upper {
+    transform: translateY(-3px);
+  }
+
+  .model:hover .lower,
+  .model:focus-visible .lower {
+    transform: translateY(3px);
+  }
+
+  .model:active .explore {
+    transform: scale(0.97);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .skeleton {
       animation: none;
+    }
+
+    .explore,
+    .upper,
+    .lower {
+      transition-duration: 0.01s;
     }
   }
 </style>

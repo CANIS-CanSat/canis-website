@@ -196,8 +196,13 @@
 
     // Scroll progress through the hero, as the view timeline measures it.
     let shownColour = '';
+    let heroHeight = 0;
     function update() {
       const end = Math.max(1, hero.offsetHeight);
+      if (end !== heroHeight) {
+        heroHeight = end;
+        sky.style.setProperty('--hero', `${end}px`);
+      }
       const p = clamp01(scrollY / end);
       if (!scrollDriven) sky.style.setProperty('--p', p.toFixed(4));
 
@@ -308,9 +313,30 @@
   }
 
   .sky {
-    /* the camera's focal length and the sky's height; set exactly by the script */
+    /* the camera's focal length, the sky's height and the hero's (how far
+       the tilt scrolls); set exactly by the script */
     --F: calc(0.62 * max(100vw, 100lvh));
     --h: 100lvh;
+    --hero: 100svh;
+    /* The horizon's place on the page late in the tilt, at each step of
+       sky-horizon: never lower than it already was, so once the glow has
+       arrived it does not slide back down the page. */
+    --y62-5: calc(var(--F) * 0.3752 + var(--hero) * 0.625);
+    --y65: min(var(--y62-5), var(--F) * 0.3286 + var(--hero) * 0.65);
+    --y67-5: min(var(--y65), var(--F) * 0.2853 + var(--hero) * 0.675);
+    --y70: min(var(--y67-5), var(--F) * 0.2451 + var(--hero) * 0.7);
+    --y72-5: min(var(--y70), var(--F) * 0.2078 + var(--hero) * 0.725);
+    --y75: min(var(--y72-5), var(--F) * 0.1735 + var(--hero) * 0.75);
+    --y77-5: min(var(--y75), var(--F) * 0.1421 + var(--hero) * 0.775);
+    --y80: min(var(--y77-5), var(--F) * 0.1136 + var(--hero) * 0.8);
+    --y82-5: min(var(--y80), var(--F) * 0.088 + var(--hero) * 0.825);
+    --y85: min(var(--y82-5), var(--F) * 0.0655 + var(--hero) * 0.85);
+    --y87-5: min(var(--y85), var(--F) * 0.0461 + var(--hero) * 0.875);
+    --y90: min(var(--y87-5), var(--F) * 0.0299 + var(--hero) * 0.9);
+    --y92-5: min(var(--y90), var(--F) * 0.017 + var(--hero) * 0.925);
+    --y95: min(var(--y92-5), var(--F) * 0.0077 + var(--hero) * 0.95);
+    --y97-5: min(var(--y95), var(--F) * 0.0019 + var(--hero) * 0.975);
+    --y100: min(var(--y97-5), var(--F) * 0 + var(--hero) * 1);
     position: sticky;
     top: 0;
     height: 100lvh;
@@ -369,9 +395,9 @@
     top: 0;
     left: 0;
     right: 0;
-    /* ends exactly at the bottom of the sky once the tilt is done (the
-       horizon box then starts a quarter screen above it), so no violet
-       edge is left where the sky scrolls away */
+    /* ends no lower than the bottom of the sky once the tilt is done (the
+       horizon box then starts at least a quarter screen above it), so no
+       violet edge is left where the sky scrolls away */
     height: calc(var(--h) * 1.25);
     background: linear-gradient(
       rgb(85 0 255 / 0) 0%,
@@ -458,7 +484,8 @@
   /* Sampled from the canvas version's formulas (p = scroll progress,
      e = smoothstep(p) for the colours). The tilt is 90 degrees times
      p + p^2 - p^3, which moves from the first pixel scrolled and settles
-     at the horizon; the horizon glow follows the same curve. */
+     at the horizon; the horizon glow follows the same curve until it has
+     arrived on the page. */
   @keyframes sky-navy {
     0% {
       opacity: 0;
@@ -714,6 +741,8 @@
       transform: rotateX(-90deg);
     }
   }
+  /* The glow comes up the page until it no longer gains on it, and from there
+     on stays at that place on the page: the --y values above. */
   @keyframes sky-horizon {
     0% {
       transform: translate3d(0, calc(var(--F) * 6 - var(--h) * 0.25), 0);
@@ -785,52 +814,116 @@
       transform: translate3d(0, calc(var(--F) * 0.4253 - var(--h) * 0.25), 0);
     }
     62.5% {
-      transform: translate3d(0, calc(var(--F) * 0.3752 - var(--h) * 0.25), 0);
+      transform: translate3d(
+        0,
+        calc(var(--y62-5) - var(--hero) * 0.625 - var(--h) * 0.25),
+        0
+      );
     }
     65% {
-      transform: translate3d(0, calc(var(--F) * 0.3286 - var(--h) * 0.25), 0);
+      transform: translate3d(
+        0,
+        calc(var(--y65) - var(--hero) * 0.65 - var(--h) * 0.25),
+        0
+      );
     }
     67.5% {
-      transform: translate3d(0, calc(var(--F) * 0.2853 - var(--h) * 0.25), 0);
+      transform: translate3d(
+        0,
+        calc(var(--y67-5) - var(--hero) * 0.675 - var(--h) * 0.25),
+        0
+      );
     }
     70% {
-      transform: translate3d(0, calc(var(--F) * 0.2451 - var(--h) * 0.25), 0);
+      transform: translate3d(
+        0,
+        calc(var(--y70) - var(--hero) * 0.7 - var(--h) * 0.25),
+        0
+      );
     }
     72.5% {
-      transform: translate3d(0, calc(var(--F) * 0.2078 - var(--h) * 0.25), 0);
+      transform: translate3d(
+        0,
+        calc(var(--y72-5) - var(--hero) * 0.725 - var(--h) * 0.25),
+        0
+      );
     }
     75% {
-      transform: translate3d(0, calc(var(--F) * 0.1735 - var(--h) * 0.25), 0);
+      transform: translate3d(
+        0,
+        calc(var(--y75) - var(--hero) * 0.75 - var(--h) * 0.25),
+        0
+      );
     }
     77.5% {
-      transform: translate3d(0, calc(var(--F) * 0.1421 - var(--h) * 0.25), 0);
+      transform: translate3d(
+        0,
+        calc(var(--y77-5) - var(--hero) * 0.775 - var(--h) * 0.25),
+        0
+      );
     }
     80% {
-      transform: translate3d(0, calc(var(--F) * 0.1136 - var(--h) * 0.25), 0);
+      transform: translate3d(
+        0,
+        calc(var(--y80) - var(--hero) * 0.8 - var(--h) * 0.25),
+        0
+      );
     }
     82.5% {
-      transform: translate3d(0, calc(var(--F) * 0.088 - var(--h) * 0.25), 0);
+      transform: translate3d(
+        0,
+        calc(var(--y82-5) - var(--hero) * 0.825 - var(--h) * 0.25),
+        0
+      );
     }
     85% {
-      transform: translate3d(0, calc(var(--F) * 0.0655 - var(--h) * 0.25), 0);
+      transform: translate3d(
+        0,
+        calc(var(--y85) - var(--hero) * 0.85 - var(--h) * 0.25),
+        0
+      );
     }
     87.5% {
-      transform: translate3d(0, calc(var(--F) * 0.0461 - var(--h) * 0.25), 0);
+      transform: translate3d(
+        0,
+        calc(var(--y87-5) - var(--hero) * 0.875 - var(--h) * 0.25),
+        0
+      );
     }
     90% {
-      transform: translate3d(0, calc(var(--F) * 0.0299 - var(--h) * 0.25), 0);
+      transform: translate3d(
+        0,
+        calc(var(--y90) - var(--hero) * 0.9 - var(--h) * 0.25),
+        0
+      );
     }
     92.5% {
-      transform: translate3d(0, calc(var(--F) * 0.017 - var(--h) * 0.25), 0);
+      transform: translate3d(
+        0,
+        calc(var(--y92-5) - var(--hero) * 0.925 - var(--h) * 0.25),
+        0
+      );
     }
     95% {
-      transform: translate3d(0, calc(var(--F) * 0.0077 - var(--h) * 0.25), 0);
+      transform: translate3d(
+        0,
+        calc(var(--y95) - var(--hero) * 0.95 - var(--h) * 0.25),
+        0
+      );
     }
     97.5% {
-      transform: translate3d(0, calc(var(--F) * 0.0019 - var(--h) * 0.25), 0);
+      transform: translate3d(
+        0,
+        calc(var(--y97-5) - var(--hero) * 0.975 - var(--h) * 0.25),
+        0
+      );
     }
     100% {
-      transform: translate3d(0, calc(var(--F) * 0 - var(--h) * 0.25), 0);
+      transform: translate3d(
+        0,
+        calc(var(--y100) - var(--hero) * 1 - var(--h) * 0.25),
+        0
+      );
     }
   }
   @keyframes sky-band {

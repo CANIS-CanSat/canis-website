@@ -2,7 +2,6 @@
   import Sky from '#lib/Sky.svelte';
   import Frontpage from '#lib/Frontpage.svelte';
   import Competition from '#lib/Competition.svelte';
-  import Mission from '#lib/Mission.svelte';
   import CanSats from '#lib/CanSats.svelte';
   import Team from '#lib/Team.svelte';
   import Gallery from '#lib/Gallery.svelte';
@@ -29,10 +28,9 @@
     <Competition />
   </section>
   <section class="section" id="cansat">
+    <!-- links to the former mission section still lead here -->
+    <span class="old-anchor" id="mission"></span>
     <CanSats />
-  </section>
-  <section class="section" id="mission">
-    <Mission />
   </section>
   <section class="section" id="team">
     <Team />
@@ -69,6 +67,12 @@
 
   .section {
     position: relative;
+    scroll-margin-top: 24px;
+  }
+
+  .old-anchor {
+    position: absolute;
+    top: 0;
     scroll-margin-top: 24px;
   }
 </style>

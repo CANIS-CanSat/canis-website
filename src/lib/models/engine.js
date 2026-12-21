@@ -405,7 +405,20 @@ export async function createStage(
     if (!controls) placeCamera();
   }
 
+  // The depth range fits closely round the model. A wide one leaves too little
+  // precision for surfaces a hair apart, like the artwork on the circuit
+  // boards, and they flicker through each other as the view moves.
+  function fitDepth() {
+    const b = bounds(t);
+    const reach = Math.hypot(b.r, (b.yMax - b.yMin) / 2) * 1.25;
+    const dist = camera.position.distanceTo(tmpV.set(0, middle(t), 0));
+    camera.near = Math.max(1, dist - reach);
+    camera.far = dist + reach;
+    camera.updateProjectionMatrix();
+  }
+
   function render() {
+    fitDepth();
     renderer.render(scene, camera);
     onChange?.();
   }

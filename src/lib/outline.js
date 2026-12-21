@@ -2,7 +2,24 @@
 // and run around both sides to meet at the bottom centre. The lines are SVG
 // strokes revealed with stroke-dashoffset (see .card-outline in app.css), which
 // animates the same way in every browser. Use: {@attach outline}
+//
+// Touch screens have no hover: there the card at the centre of the screen is
+// outlined, as if a cursor rested there while the page scrolls under it.
 const NS = 'http://www.w3.org/2000/svg';
+
+// Marks the card under the screen's centre: the margins shrink the observed
+// area to that one point. app.css shows the mark only on touch screens.
+let centre;
+function getCentre() {
+  centre ??= new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries)
+        target.classList.toggle('centred', isIntersecting);
+    },
+    { rootMargin: '-50%' }
+  );
+  return centre;
+}
 
 export function outline(node) {
   const svg = document.createElementNS(NS, 'svg');
@@ -45,10 +62,12 @@ export function outline(node) {
 
   const observer = new ResizeObserver(update);
   observer.observe(node);
+  getCentre().observe(node);
   update();
 
   return () => {
     observer.disconnect();
+    centre.unobserve(node);
     svg.remove();
   };
 }

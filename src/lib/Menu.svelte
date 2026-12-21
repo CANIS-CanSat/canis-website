@@ -5,7 +5,6 @@
   const items = [
     { key: 'menuComp', id: 'competition' },
     { key: 'menuSat', id: 'cansat' },
-    { key: 'menuMission', id: 'mission' },
     { key: 'menuTeam', id: 'team' },
   ];
 

@@ -147,8 +147,11 @@ function board(L, W, top, bottom, edge = 'pcbEdge') {
     g.setIndex(flip ? [0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3]);
     return g;
   };
+  // only the four sides: a face right behind the artwork would flicker through it
+  const sides = box(L, W, t, L / 2, -W / 2, t / 2);
+  sides.setIndex([...sides.index.array].slice(0, 24));
   return [
-    { mat: edge, g: box(L, W, t, L / 2, -W / 2, t / 2) },
+    { mat: edge, g: sides },
     { mat: top, g: quad(t + 0.02, false, (u, v) => [u / L, v / W]) },
     { mat: bottom, g: quad(-0.02, true, (u, v) => [(L - u) / L, v / W]) },
   ];
@@ -326,7 +329,7 @@ function cansat2025() {
   const cam = (mat, g) => M.add('camera', mat, g, camF);
   cam('pcb', box(27, 40.5, 1, 13.5, 20.25, 0.5));
   cam('metal', box(16, 17, 2.4, 13.5, 30.5, 2.2));
-  cam('pcb', box(16, 6, 0.8, 13.5, 37.2, 1.4));
+  cam('pcb', box(16, 1.2, 0.8, 13.5, 39.6, 1.4)); // where the shield ends
   cam('metal', box(14, 15, 1.8, 13.5, 13.5, 1.9));
   cam('flex', box(7, 9, 0.2, 13.5, 13, 2.95));
   cam('chip', box(8.5, 8.5, 3.2, 13.5, 6.2, 4.6));
@@ -477,14 +480,15 @@ function dronesat2026() {
   ])
     M.add('fc', 'gold', box(2.4, 2.4, 0.1, x, y, 98.85));
   M.add('fc', 'plastic', box(6, 3, 1.8, 7, 9, 96.3));
-  M.add('fc', 'metal', box(11, 11, 1.4, -6, -6, 96.5));
+  // a little lower than the chip it overlaps, so the two do not flicker
+  M.add('fc', 'metal', box(11, 11, 1.3, -6, -6, 96.55));
   for (const x of [-12.75, 12.75])
     for (const y of [-12.75, 12.75])
       M.add('fc', 'metal', cylZ(1.3, 13, x, y, 86, 16));
   M.add('vtx', 'metal', box(31.5, 31.5, 7.4, 0, 0, 89.9));
   for (let i = -3; i <= 3; i++)
     M.add('vtx', 'metal', box(26, 1.2, 1.2, 0, i * 3.6, 94.2));
-  M.add('vtx', 'gold', cylZ(1.4, 1.2, 13, -10, 93.6, 16));
+  M.add('vtx', 'gold', cylZ(1.4, 1.3, 13, -10, 93.6, 16));
 
   // two linear servos under the servo disk, turning the lock disk
   for (const x of [-11, 11]) {

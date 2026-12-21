@@ -356,7 +356,8 @@ h1 {
 }
 
 /* Card: an invisible box. On hover (.lift) its outline is drawn by two lines
-   that start at the top centre and run around both sides (see src/lib/outline.js). */
+   that start at the top centre and run around both sides (see src/lib/outline.js).
+   Touch screens do the same for the card at the centre of the screen. */
 .card {
   position: relative;
   background: transparent;
@@ -388,6 +389,17 @@ h1 {
   }
 
   .card.lift:hover .card-outline path {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* touch screens: the card at the centre of the screen instead */
+@media (hover: none) {
+  .card.lift.centred {
+    background-color: rgba(255, 255, 255, 0.02);
+  }
+
+  .card.lift.centred .card-outline path {
     stroke-dashoffset: 0;
   }
 }
