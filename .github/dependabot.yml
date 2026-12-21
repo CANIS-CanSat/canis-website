@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # All npm updates arrive together as one weekly PR.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        patterns: ['*']
