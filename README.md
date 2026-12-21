@@ -112,4 +112,8 @@ computed at build time, so editing that script needs no change there.
 
 ## License
 
-[MPL 2.0](LICENSE)
+The website's code is [MPL 2.0](LICENSE). The photos, the CANIS logo and the
+other images are © CANIS, except for sponsor logos and article pictures, which
+belong to their owners. The CanSat models and project details are MIT, as in
+their archives: [CanSat 2025](https://github.com/CANIS-CanSat/CANIS-CanSat-2025)
+and [DroneSat 2026](https://github.com/CANIS-CanSat/CANIS-DroneSat-2026).

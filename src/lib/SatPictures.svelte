@@ -55,11 +55,12 @@
     flex-wrap: wrap;
     justify-content: center;
     width: 100%;
-    margin-top: 5rem;
+    margin-top: clamp(20px, 5vh, 48px);
   }
 
   .drawing {
-    width: 30vh;
+    width: min(76vw, 40vh);
+    width: min(76vw, 40svh);
   }
 
   @media (min-width: 768px) {

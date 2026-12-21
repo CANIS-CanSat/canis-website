@@ -1,3 +1,16 @@
+The code of this website is licensed under the Mozilla Public License 2.0,
+the full text of which follows. It does not cover:
+
+- The photos, the CANIS logo and the other images: (c) CANIS, except for
+  sponsor logos and article pictures, which belong to their owners.
+- The CanSat models and project details: MIT, as in their archives,
+  https://github.com/CANIS-CanSat/CANIS-CanSat-2025 and
+  https://github.com/CANIS-CanSat/CANIS-DroneSat-2026.
+- The font (static/fonts/OFL.txt) and the Adafruit parts
+  (tools/models/sources/adafruit/LICENSE), which have their own licenses.
+
+--------------------------------------------------------------------------------
+
 Mozilla Public License Version 2.0
 ==================================
 

@@ -47,4 +47,12 @@
     line-height: 1;
     text-align: center;
   }
+
+  @media (max-width: 767.98px) {
+    .subtitle {
+      font-size: clamp(15px, 4.3vw, 20px);
+      line-height: 1.35;
+      text-wrap: balance;
+    }
+  }
 </style>

@@ -19,13 +19,14 @@
     z-index: 100;
   }
 
-  /* full width: the links at the left edge, the language at the right */
+  /* full width: the links at the left edge (wide screens only), the language at
+     the right */
   nav {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
     gap: 16px;
-    padding: 20px clamp(16px, 3vw, 40px);
+    padding: 12px;
   }
 
   .menu {
@@ -35,6 +36,7 @@
   @media (min-width: 1024px) {
     nav {
       justify-content: space-between;
+      padding: 20px clamp(16px, 3vw, 40px);
     }
 
     .menu {

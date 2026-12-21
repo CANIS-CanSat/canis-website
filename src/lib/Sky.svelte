@@ -16,6 +16,11 @@
   //   so after the tilt the horizon glow scrolls away with the page.
   // Script only draws the star panels once (and again on resize) and keeps
   // the browser's toolbar colours in step.
+  // - its base colour, black to navy, is the page's own background (set by
+  //   the script), as Safari paints solid bars next to anything pinned to the
+  //   screen that has a solid colour;
+  // - on iPhones the sky reaches past the top and bottom of the viewport
+  //   (`--bleed`), so it also fills the screen behind Safari's bars.
   // Devices too slow for this get a light version: the stars do not twinkle
   // and lie on one layer per panel at one pixel per CSS pixel. Out of view,
   // the twinkling stops everywhere.
@@ -88,6 +93,9 @@
     // ever see are kept. A panel touches the sphere of radius F round the eye
     // at its centre; a star sits where its direction meets the panel, drawn
     // a little larger the further that is, so it looks the same size.
+    // The same stars every time, so a rebuild leaves them in their places.
+    const allStars = makeStars(1700);
+
     function build(again = false) {
       const nw = sky.clientWidth;
       const nh = sky.clientHeight;
@@ -96,7 +104,9 @@
       const groups = light ? 1 : GROUPS;
       w = nw;
       h = nh;
-      const F = Math.max(w, h) * 0.62;
+      const bleed = -parseFloat(getComputedStyle(sky).top) || 0;
+      const viewH = h - 2 * bleed;
+      const F = Math.max(w, viewH) * 0.62;
       sky.style.setProperty('--F', `${F}px`);
       sky.style.setProperty('--h', `${h}px`);
 
@@ -104,7 +114,9 @@
       const fovY = Math.atan(h / 2 / F);
       const psiMin = -fovY - 3 * DEG;
       const psiMax = Math.min(90 * DEG + fovY + 3 * DEG, 99 * DEG);
-      const count = Math.round(Math.min(1700, Math.max(900, (w * h) / 900)));
+      const count = Math.round(
+        Math.min(1700, Math.max(900, (w * viewH) / 900))
+      );
       const n = Math.ceil((psiMax - psiMin) / (2 * HALF));
       panels = Array.from({ length: n }, (_, j) => ({
         psi: psiMin + HALF * (2 * j + 1),
@@ -112,7 +124,7 @@
         box: [Infinity, Infinity, -Infinity, -Infinity],
       }));
 
-      for (const s of makeStars(count)) {
+      for (const s of allStars.slice(0, count)) {
         const psi = Math.atan2(s.y, s.z);
         const ryz = Math.hypot(s.y, s.z);
         if (psi < psiMin || psi > psiMax || Math.abs(s.x) > xiMax * ryz)
@@ -213,9 +225,8 @@
         panel.el.style.visibility = on ? '' : 'hidden';
       }
 
-      // Phone browsers paint the areas behind their status bar and toolbars
-      // with the page background (and theme-color): keep both in step with
-      // the sky, so there is no navy band above and below the black landing page.
+      // The sky's base colour, on the page itself: phone browsers also show it
+      // (or theme-color) behind their status bar and toolbars.
       const e = smooth(p);
       const colour = `rgb(${SKY.map((v, i) => Math.round(v + (NAVY[i] - v) * e))})`;
       if (colour !== shownColour) {
@@ -287,7 +298,6 @@
 
 <div class="track" aria-hidden="true">
   <div class={['sky', { still: still || light, away }]} bind:this={sky}>
-    <div class="fill navy scrolled"></div>
     <div class="fill centre-glow scrolled"></div>
     <div class="horizon scrolled">
       <div class="ground scrolled"></div>
@@ -300,23 +310,36 @@
 </div>
 
 <style>
+  /* black from the first paint, before the script takes over */
+  :global(html:has(.sky)) {
+    background-color: #000; /* --section1-bg */
+  }
+
   /* From the top of the page to one screen below the hero: the sky stays
      put until the hero has scrolled away, then scrolls off with the page. */
   .track {
+    --bleed: 0px;
     position: absolute;
-    top: 0;
+    top: calc(var(--bleed) * -1);
     left: 0;
     right: 0;
-    bottom: -100lvh;
+    bottom: calc(-100lvh - var(--bleed));
     z-index: -1;
     pointer-events: none;
+  }
+
+  /* iOS only: the areas behind Safari's bars lie outside the viewport */
+  @supports (-webkit-touch-callout: none) {
+    .track {
+      --bleed: 120px;
+    }
   }
 
   .sky {
     /* the camera's focal length, the sky's height and the hero's (how far
        the tilt scrolls); set exactly by the script */
     --F: calc(0.62 * max(100vw, 100lvh));
-    --h: 100lvh;
+    --h: calc(100lvh + 2 * var(--bleed));
     --hero: 100svh;
     /* The horizon's place on the page late in the tilt, at each step of
        sky-horizon: never lower than it already was, so once the glow has
@@ -338,20 +361,14 @@
     --y97-5: min(var(--y95), var(--F) * 0.0019 + var(--hero) * 0.975);
     --y100: min(var(--y97-5), var(--F) * 0 + var(--hero) * 1);
     position: sticky;
-    top: 0;
-    height: 100lvh;
+    top: calc(var(--bleed) * -1);
+    height: calc(100lvh + 2 * var(--bleed));
     overflow: hidden;
-    background: #000; /* --section1-bg */
   }
 
   .fill {
     position: absolute;
     inset: 0;
-  }
-
-  .navy {
-    background: #030c21; /* --primary-bg */
-    animation-name: sky-navy;
   }
 
   /* the landing page's soft centre glow (--section1-bg2) */
@@ -486,71 +503,6 @@
      p + p^2 - p^3, which moves from the first pixel scrolled and settles
      at the horizon; the horizon glow follows the same curve until it has
      arrived on the page. */
-  @keyframes sky-navy {
-    0% {
-      opacity: 0;
-    }
-    5% {
-      opacity: 0.0073;
-    }
-    10% {
-      opacity: 0.028;
-    }
-    15% {
-      opacity: 0.0607;
-    }
-    20% {
-      opacity: 0.104;
-    }
-    25% {
-      opacity: 0.1562;
-    }
-    30% {
-      opacity: 0.216;
-    }
-    35% {
-      opacity: 0.2817;
-    }
-    40% {
-      opacity: 0.352;
-    }
-    45% {
-      opacity: 0.4253;
-    }
-    50% {
-      opacity: 0.5;
-    }
-    55% {
-      opacity: 0.5748;
-    }
-    60% {
-      opacity: 0.648;
-    }
-    65% {
-      opacity: 0.7183;
-    }
-    70% {
-      opacity: 0.784;
-    }
-    75% {
-      opacity: 0.8438;
-    }
-    80% {
-      opacity: 0.896;
-    }
-    85% {
-      opacity: 0.9392;
-    }
-    90% {
-      opacity: 0.972;
-    }
-    95% {
-      opacity: 0.9928;
-    }
-    100% {
-      opacity: 1;
-    }
-  }
   @keyframes sky-centre-glow {
     0% {
       opacity: 1;

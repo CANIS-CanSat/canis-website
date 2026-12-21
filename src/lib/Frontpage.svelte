@@ -70,6 +70,15 @@
     padding-top: max(100px, 11vh);
   }
 
+  /* phones: the title and the drawing sit in the middle of the space between
+     the language button and the arrows */
+  @media (max-width: 767.98px) {
+    .title {
+      margin-top: auto;
+      padding-top: 72px;
+    }
+  }
+
   .hero-content {
     position: relative;
     z-index: 2;

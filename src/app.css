@@ -286,9 +286,10 @@ html {
   touch-action: manipulation;
 }
 
+/* No background here: Safari colours the areas behind its bars with the body's
+   background over <html>'s, which Sky.svelte keeps in step with the sky. */
 body {
   color: var(--font-color);
-  background-color: var(--primary-bg);
   font-family: 'Sono', monospace;
   font-size: 18px;
   line-height: 1.6;

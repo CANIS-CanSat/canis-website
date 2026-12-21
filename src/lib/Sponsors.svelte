@@ -4,8 +4,7 @@
   import SectionHeading from '#lib/SectionHeading.svelte';
   import { NEXUM_LETTERS } from '#lib/sponsorShapes.js';
 
-  // Each card tilts towards the cursor like the team cards (Atropos), the
-  // logo standing a little in front of its label.
+  // Each logo grows a little under the cursor.
   const sponsors = [
     {
       href: 'https://radnoti-szeged.edu.hu',
@@ -27,8 +26,9 @@
       href: 'https://u-szeged.hu',
       name: 'University of Szeged',
       label: 'uszeged',
-      shape: 'round',
-      image: '/assets/images/Sponsors/szte.jpg',
+      shape: 'stacked',
+      // white on transparent, like the Nexum wordmark
+      image: '/assets/images/Sponsors/szte.png',
     },
   ];
 </script>
@@ -45,35 +45,25 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          <atropos-component
-            class="atropos"
-            active-offset="2"
-            shadow="false"
-            highlight="false"
-            rotate-x-max="8"
-            rotate-y-max="8"
-            rotate-touch="false"
-          >
-            <span class="inner">
-              <span class="logo-box" data-atropos-offset="3">
-                {#if s.letters}
-                  <svg
-                    class="logo {s.shape}"
-                    viewBox={s.viewBox}
-                    role="img"
-                    aria-label={s.name}
-                  >
-                    {#each s.letters as d}
-                      <path {d} />
-                    {/each}
-                  </svg>
-                {:else}
-                  <img class="logo {s.shape}" src={s.image} alt={s.name} />
-                {/if}
-              </span>
-              <span class="label" data-atropos-offset="1.5">{t(s.label)}</span>
+          <span class="inner">
+            <span class="logo-box">
+              {#if s.letters}
+                <svg
+                  class="logo {s.shape}"
+                  viewBox={s.viewBox}
+                  role="img"
+                  aria-label={s.name}
+                >
+                  {#each s.letters as d}
+                    <path {d} />
+                  {/each}
+                </svg>
+              {:else}
+                <img class="logo {s.shape}" src={s.image} alt={s.name} />
+              {/if}
             </span>
-          </atropos-component>
+            <span class="label">{t(s.label)}</span>
+          </span>
         </a>
       </li>
     {/each}
@@ -102,11 +92,6 @@
     display: flex;
   }
 
-  .atropos {
-    display: block;
-    height: 100%;
-  }
-
   .sponsor {
     flex: 1;
     display: block;
@@ -132,6 +117,23 @@
     justify-content: center;
     width: 100%;
     height: clamp(84px, 10vw, 128px);
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .sponsor:hover .logo-box {
+      transform: scale(1.08);
+    }
+  }
+
+  .sponsor:focus-visible .logo-box {
+    transform: scale(1.08);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-box {
+      transition: none;
+    }
   }
 
   .logo {
@@ -141,8 +143,7 @@
     overflow: visible;
   }
 
-  .logo.shield,
-  .logo.round {
+  .logo.shield {
     height: 100%;
     width: auto;
   }
@@ -156,9 +157,10 @@
     fill: #fff;
   }
 
-  /* clip-path, not border-radius: the tilted layer ignores the latter */
-  .logo.round {
-    clip-path: circle(50%);
+  /* narrow enough that its height stays within the box */
+  .logo.stacked {
+    width: min(200px, 85%);
+    height: auto;
   }
 
   .label {
