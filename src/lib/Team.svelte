@@ -1,5 +1,4 @@
 <script>
-  import { onMount } from 'svelte';
   import TeamCard from '#lib/TeamCard.svelte';
   import { t } from '#lib/i18n.svelte.js';
   import { reveal } from '#lib/reveal.js';
@@ -20,17 +19,16 @@
     { avatar: 'img9.svg', role: true },
   ].map((m, i) => ({ ...m, key: 'teamMember' + (i + 1) }));
 
-  let avatars = $state({});
-
   // The avatars are inlined so their strokes can take the accent colour.
-  onMount(() => {
-    for (const { avatar } of members) {
-      fetch('/assets/images/TeamPictures/' + avatar)
-        .then((res) => (res.ok ? res.text() : null))
-        .then((svg) => svg && (avatars = { ...avatars, [avatar]: svg }))
-        .catch(() => {});
-    }
+  // They are read into the page when the site is built, so they are in the
+  // prerendered HTML and nothing is fetched or injected at run time.
+  const avatars = import.meta.glob('/static/assets/images/TeamPictures/*.svg', {
+    query: '?raw',
+    import: 'default',
+    eager: true,
   });
+  const avatar = (file) =>
+    avatars[`/static/assets/images/TeamPictures/${file}`];
 </script>
 
 <div class="shell section-pad">
@@ -40,7 +38,7 @@
     {#each members as member, i (member.key)}
       <li {@attach reveal((i % 3) * 120)}>
         <TeamCard
-          src={avatars[member.avatar]}
+          svg={avatar(member.avatar)}
           name={t(member.key)}
           desc={member.role ? t(member.key + 'Desc') : ''}
         />
@@ -66,14 +64,8 @@
     min-width: 0;
   }
 
-  /* phones: two centred cards a row */
-  @media (min-width: 340px) and (max-width: 639px) {
-    .grid > li {
-      flex-basis: calc((100% - clamp(12px, 2vw, 24px)) / 2);
-    }
-  }
-
-  @media (min-width: 640px) {
+  /* from small phones up: two centred cards a row */
+  @media (min-width: 340px) {
     .grid > li {
       flex-basis: calc((100% - clamp(12px, 2vw, 24px)) / 2);
     }

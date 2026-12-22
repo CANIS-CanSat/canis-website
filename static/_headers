@@ -1,5 +1,5 @@
 # Security headers for every response (Cloudflare static assets).
-# The full Content-Security-Policy is a <meta> tag in each page (svelte.config.js),
+# The full Content-Security-Policy is a <meta> tag in each page (vite.config.js),
 # with the hashes of SvelteKit's inline scripts; this header adds what a <meta>
 # tag cannot carry. Cloudflare already sends Strict-Transport-Security and
 # X-Content-Type-Options.

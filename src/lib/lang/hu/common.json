@@ -1,6 +1,8 @@
 {
   "skipToContent": "Ugrás a tartalomra",
-  "lang": "hu",
+  "scrollDown": "Görgetés lefelé",
+  "langLabel": "Nyelv",
+  "langSwitchTo": "Váltás erre:",
   "menuComp": "Versenyről",
   "menuTeam": "Csapat",
   "menuSat": "CanSatek",

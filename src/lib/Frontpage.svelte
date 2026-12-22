@@ -4,6 +4,7 @@
   import SatPictures from '#lib/SatPictures.svelte';
   import Scroll from '#lib/Scroll.svelte';
   import { scrollToId } from '#lib/scroll.js';
+  import { t } from '#lib/i18n.svelte.js';
 
   // The hero drifts up a little slower than the page and fades as the sky tilts away.
   let content = $state();
@@ -36,10 +37,12 @@
       content.style.opacity = String(1 - p * p);
     };
     const onScroll = () => {
-      if (!frame && !scrollDriven) frame = requestAnimationFrame(update);
+      if (!frame) frame = requestAnimationFrame(update);
     };
-    if (!scrollDriven) update();
-    addEventListener('scroll', onScroll, { passive: true });
+    if (!scrollDriven) {
+      update();
+      addEventListener('scroll', onScroll, { passive: true });
+    }
     return () => {
       clearTimeout(hintTimer);
       removeEventListener('scroll', onFirstScroll);
@@ -58,7 +61,7 @@
     class={['scroll-hint', { shown: hint }]}
     tabindex={hint ? 0 : -1}
     aria-hidden={!hint}
-    aria-label="Scroll down"
+    aria-label={t('scrollDown')}
     onclick={() => scrollToId('competition', 1400)}
   >
     <Scroll />

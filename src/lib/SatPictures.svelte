@@ -3,12 +3,19 @@
   import { cubicOut } from 'svelte/easing';
   import { onMount } from 'svelte';
 
-  // the drawing traces itself in
-  const offset = new Tween(400, { duration: 10000, easing: cubicOut });
+  // The joints fade in, then the lines trace themselves in between them, all
+  // at once and at a steady pace. The dash is as long as the longest line
+  // (353.1 units; the others are 100 to 187), so the tracing ends exactly when
+  // that line is complete.
+  const LINE = 354;
+  const offset = new Tween(LINE, { duration: 4000 });
+  // stroke-opacity runs from 0 to 1 (higher values count as 1)
   const opacity = new Tween(0, { duration: 5000, easing: cubicOut });
+  // ms before the lines start: by then the joints are half faded in
+  const LINE_DELAY = 1000;
   onMount(() => {
-    offset.target = 0;
-    opacity.target = 100;
+    opacity.target = 1;
+    offset.set(0, { delay: LINE_DELAY });
   });
 </script>
 
@@ -16,25 +23,14 @@
   <svg
     class="drawing"
     viewBox="-38 36 259.04943 244.24648"
-    version="1.1"
-    id="svg1"
-    xml:space="preserve"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <defs id="defs1" /><g id="layer2" style="display:none;stroke-opacity:1">
-      <rect
-        style="stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:normal"
-        id="rect7"
-        width="308.11618"
-        height="335.87494"
-        x="-63.288963"
-        y="-25.078505"
-      />
-    </g><path
+    <!-- tools/icons/build.mjs reads the drawing by these two ids -->
+    <path
       id="path5"
       stroke="var(--accent-color)"
       stroke-width="3.2"
-      stroke-dasharray="400"
+      stroke-dasharray={LINE}
       stroke-dashoffset={offset.current}
       style="display:inline;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1;paint-order:normal"
       d="m 128.19729,184.20515 39.11694,-34.10171 39.275,28.5246 m -177.736697,-22.65686 48.553654,-12.14809 89.995853,6.06783 10.87128,-45.62703 M 29.499853,127.94615 178.26606,104.12082 153.64928,80.968849 153.31176,43.895383 213.70811,42.520208 153.6881,80.823235 M 19.625598,173.68639 73.375654,272.95872 m -103.674102,-156.84525 41.889637,0.86171 18.435344,11.04482 -1.479426,28.24063 -9.010959,17.15371 -20.09996018,50.50147"

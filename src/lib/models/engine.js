@@ -301,7 +301,7 @@ export async function createStage(
 
   let t = 0;
   let target = 0;
-  let duration = view.duration ?? 1.8;
+  const duration = view.duration ?? 1.8;
   let width = 0;
   let height = 0;
   let drawnDetail = 0;
@@ -312,7 +312,6 @@ export async function createStage(
   let disposed = false;
   let hovered = null;
   let controls = null;
-  let finished = null;
   let inLoop = false;
   let pending = false;
   let spinning = false;
@@ -453,11 +452,6 @@ export async function createStage(
       if (controls) followMiddle(before, t);
       else placeCamera();
       busy = t !== target;
-      if (!busy && finished) {
-        const done = finished;
-        finished = null;
-        done();
-      }
     }
     if (spinning && t === 1 && target === 1) {
       idle += IDLE_SPEED * dt;
@@ -569,9 +563,6 @@ export async function createStage(
   render();
 
   return {
-    get exploded() {
-      return target === 1;
-    },
     // viewer: hold the turning still, e.g. while a part is pointed at
     hold(on) {
       if (held === on) return;
@@ -583,24 +574,16 @@ export async function createStage(
       spinning = on;
       invalidate();
     },
-    explode(on, opts = {}) {
+    explode(on) {
       // undo whole turns, so coming back together takes the short way
       if (!on)
         idle = MathUtils.euclideanModulo(idle + Math.PI, Math.PI * 2) - Math.PI;
       target = on ? 1 : 0;
-      duration = opts.instant ? 0 : (view.duration ?? 1.8);
-      finished = opts.onDone ?? null;
-      if (t === target && finished) {
-        const done = finished;
-        finished = null;
-        done();
-      }
       invalidate();
     },
     pick,
     highlight,
     project,
-    invalidate,
     dispose() {
       disposed = true;
       cancelAnimationFrame(frame);
@@ -614,6 +597,9 @@ export async function createStage(
       hullMaterial.dispose();
       envRT.dispose();
       renderer.dispose();
+      // hand the WebGL context back now: browsers keep only about 16, and
+      // each time the viewer opens it makes a new one
+      renderer.forceContextLoss();
     },
   };
 }

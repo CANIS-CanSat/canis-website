@@ -8,17 +8,30 @@
   // assembled: open put together and come apart in view (touch screens, the keyboard)
   let { config, assembled = false, onClose = () => {} } = $props();
 
-  // Render at the end of <body>, out of the page's stacking and transforms.
+  // Render at the end of <body>, out of the page's stacking and transforms,
+  // and behave as a modal dialog: the page behind is inert (out of reach of
+  // Tab and screen readers) while it is open, focus starts on the close
+  // button and returns to the model that opened it.
   function portal(node) {
+    const opener = document.activeElement;
     document.body.appendChild(node);
-    return () => node.remove();
+    const behind = [...document.body.children].filter(
+      (el) => el !== node && !el.inert
+    );
+    for (const el of behind) el.inert = true;
+    node.querySelector('.close')?.focus({ preventScroll: true });
+    return () => {
+      for (const el of behind) el.inert = false;
+      node.remove();
+      opener?.focus?.({ preventScroll: true });
+    };
   }
 
   const LABEL_W = 300;
   const GAP = 56;
 
   let canvas = $state();
-  let wrap = $state();
+  let viewerEl = $state();
   let stage = null;
   let status = $state('loading');
   let exploded = $state(true);
@@ -57,11 +70,7 @@
   }
 
   async function select(hit) {
-    if ((hit?.id ?? null) === (selected?.id ?? null) && hit) {
-      selected = hit; // same part, follow the pointer to the new spot
-    } else {
-      selected = hit;
-    }
+    selected = hit;
     stage?.highlight(hit?.id ?? null);
     stage?.hold(!!hit);
     updateCallout();
@@ -73,6 +82,7 @@
     touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
     const onKey = (event) => {
       if (event.key === 'Escape') onClose();
+      else if (event.key === 'Tab') cycleFocus(event);
     };
     const { overflow } = document.documentElement.style;
     document.documentElement.style.overflow = 'hidden';
@@ -109,6 +119,24 @@
       clearTimeout(hintTimer);
     };
   });
+
+  // Tab and Shift+Tab go round the viewer's buttons and never leave it. This
+  // is done here, not by the browser: browsers move on to their own toolbar
+  // after the last button, and Safari skips buttons unless set not to.
+  function cycleFocus(event) {
+    const items = [...viewerEl.querySelectorAll('button:not(:disabled)')];
+    if (!items.length) return;
+    event.preventDefault();
+    const i = items.indexOf(document.activeElement);
+    const back = event.shiftKey;
+    const next =
+      i === -1
+        ? back
+          ? items.length - 1
+          : 0
+        : (i + (back ? -1 : 1) + items.length) % items.length;
+    items[next].focus();
+  }
 
   // ---- pointer handling: hover with a mouse, tap on touch screens ----
   let down = null;
@@ -195,7 +223,7 @@
     role="dialog"
     aria-modal="true"
     aria-label="{config.year} {t(config.name)}"
-    bind:this={wrap}
+    bind:this={viewerEl}
     bind:clientWidth={W}
     bind:clientHeight={H}
     transition:fade|global={{ duration: 250 }}

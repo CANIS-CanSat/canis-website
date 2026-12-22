@@ -1,7 +1,8 @@
 <script>
   import DotPattern from '#lib/DotPattern.svelte';
 
-  let { src = null, name, desc } = $props();
+  // svg: the avatar's markup, one of our own drawings (see Team.svelte)
+  let { svg, name, desc } = $props();
 </script>
 
 <atropos-component
@@ -16,12 +17,7 @@
   <div class="card member">
     <DotPattern />
     <div class="avatar" data-atropos-offset="3" role="img" aria-label={name}>
-      {#if src}
-        {@html src}
-      {:else}
-        <!-- placeholder while the drawing loads, avoids layout shift -->
-        <div class="placeholder"></div>
-      {/if}
+      {@html svg}
     </div>
     <div class="text" data-atropos-offset="1.5">
       <p class="name">{name}</p>
@@ -71,20 +67,6 @@
     opacity: 1;
   }
 
-  .placeholder {
-    width: 80%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.05);
-    animation: pulse 1.6s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    50% {
-      opacity: 0.4;
-    }
-  }
-
   .text {
     position: relative;
     min-width: 0;
@@ -111,9 +93,6 @@
       gap: 12px;
       padding: 20px 12px;
       text-align: center;
-    }
-
-    .member {
       --dots-mask: radial-gradient(150px circle at 50% 40%, white, transparent);
     }
   }

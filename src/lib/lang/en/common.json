@@ -1,6 +1,8 @@
 {
   "skipToContent": "Skip to content",
-  "lang": "en",
+  "scrollDown": "Scroll down",
+  "langLabel": "Language",
+  "langSwitchTo": "Switch to",
   "menuComp": "Competition",
   "menuTeam": "Team",
   "menuSat": "CanSats",

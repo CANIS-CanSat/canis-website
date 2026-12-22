@@ -371,7 +371,7 @@
     inset: 0;
   }
 
-  /* the landing page's soft centre glow (--section1-bg2) */
+  /* the landing page's soft centre glow (#000028) */
   .centre-glow {
     background: radial-gradient(
       circle farthest-corner at 50% 50%,

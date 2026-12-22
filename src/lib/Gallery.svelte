@@ -158,10 +158,6 @@
   // photos that finished loading; until then a tile shows a shimmering placeholder
   let loaded = $state({});
 
-  function shuffle() {
-    layout();
-  }
-
   let viewer;
 
   onMount(() => {
@@ -186,7 +182,7 @@
       timer = setTimeout(() => {
         if (innerWidth !== lastWidth) {
           lastWidth = innerWidth;
-          shuffle();
+          layout();
         }
       }, 250);
     };
@@ -202,7 +198,7 @@
 <div class="shell section-pad">
   <SectionHeading title={t('galleryTitle')}>
     <div class="actions">
-      <ReloadButton onclick={shuffle} />
+      <ReloadButton onclick={layout} />
     </div>
   </SectionHeading>
 

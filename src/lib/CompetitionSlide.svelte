@@ -8,7 +8,6 @@
 <article class="card lift item" {@attach outline}>
   <div class="media" aria-hidden="true">
     <DotPattern />
-    <!-- line drawings in the style of the team's avatars -->
     {#if icon === 'logo'}
       <!-- the CANIS logo (static/assets/images/canis.svg), drawn in the same lines -->
       <svg viewBox="-42 32 267 252" class="icon logo">
